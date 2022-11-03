@@ -5,6 +5,8 @@ import {
   registerService,
   getUserService,
 } from "../services/authentication.service";
+import { validateEmail } from "../helpers/validateEmail";
+import { validatePassword } from "../helpers/validatePassword";
 export async function loginController(
   req: express.Request,
   res: express.Response,
@@ -49,12 +51,27 @@ export async function registerController(
   res: express.Response,
   next: express.NextFunction
 ) {
-  console.log("REQ!", req.body);
   const email = req.body.email;
   const password = req.body.password;
+  const confirmPassword = req.body.confirmPassword;
+
+  if (
+    password !== confirmPassword ||
+    email === undefined ||
+    password === undefined ||
+    confirmPassword === undefined ||
+    validateEmail(email) !== undefined ||
+    validatePassword(password) !== undefined
+  ) {
+    return res.status(400).send("Bad Request!");
+  }
+
   try {
     const result = await registerService(email, password);
-    res.send(result);
+    if (result.error) {
+      res.status(400).send("Bad Request");
+    }
+    if (result.access_token) res.status(200).send(result);
   } catch (err: any) {
     console.error(`Err while getting`, err.message);
     next(err);

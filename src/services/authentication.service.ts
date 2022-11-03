@@ -13,7 +13,10 @@ export async function logoutService() {}
 
 export async function getUserService() {}
 
-export async function registerService(email: string, password: string) {
+export async function registerService(
+  email: string,
+  password: string
+): Promise<{ access_token?: string; error?: string }> {
   try {
     const hash = await argon.hash(password);
     const user = await prisma.user.create({
@@ -26,10 +29,10 @@ export async function registerService(email: string, password: string) {
   } catch (error) {
     if (error instanceof PrismaClientKnownRequestError) {
       if (error.code === "P2002") {
-        return "Credentials taken";
+        return { error: "Credentials taken" };
       }
     }
-    throw error;
+    return { error: "Error in registerService" };
   }
 }
 
