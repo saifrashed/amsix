@@ -4,14 +4,24 @@
   "description": "Express prisma backend for our mobile application",
   "main": "index.js",
   "scripts": {
-    "nodemon": "nodemon index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "ts-node src/index.ts"
   },
   "author": "Bram J, Bram M, Saif R, Tico V, Yeonjae I",
   "license": "ISC",
   "dependencies": {
+    "@prisma/client": "^4.5.0",
     "dotenv": "^16.0.3",
     "express": "^4.18.2",
     "nodemon": "^2.0.20"
+  },
+  "devDependencies": {
+    "@types/express": "4.17.14",
+    "@types/node": "18.11.9",
+    "prisma": "4.5.0",
+    "ts-node": "10.9.1",
+    "typescript": "4.8.4"
+  },
+  "prisma": {
+    "seed": "ts-node prisma/seed.ts"
   }
 }
