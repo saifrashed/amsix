@@ -1,0 +1,52 @@
+import express from "express";
+import * as argon from "argon2";
+import { prisma } from "../index";
+import { PrismaClientKnownRequestError } from "@prisma/client/runtime";
+
+import * as dotenv from "dotenv";
+const jwt = require("jsonwebtoken");
+dotenv.config();
+
+export async function loginService() {}
+
+export async function logoutService() {}
+
+export async function getUserService() {}
+
+export async function registerService(email: string, password: string) {
+  try {
+    const hash = await argon.hash(password);
+    const user = await prisma.user.create({
+      data: {
+        email: email,
+        hash,
+      },
+    });
+    return signToken(user.id, user.email);
+  } catch (error) {
+    if (error instanceof PrismaClientKnownRequestError) {
+      if (error.code === "P2002") {
+        return "Credentials taken";
+      }
+    }
+    throw error;
+  }
+}
+
+async function signToken(
+  userId: number,
+  email: string
+): Promise<{ access_token: string }> {
+  const payload = {
+    sub: userId,
+    email,
+  };
+
+  const token = jwt.sign(payload, process.env.JWT_SECRET, {
+    expiresIn: "360000",
+  });
+
+  return {
+    access_token: token,
+  };
+}

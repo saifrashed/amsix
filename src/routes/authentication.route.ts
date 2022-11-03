@@ -1,14 +1,17 @@
 import express from "express";
-export const router = express.Router();
+export const authenticationRouter = express.Router();
 import {
-  login,
-  logout,
-  getUser,
+  logoutController,
+  loginController,
+  getUserController,
+  registerController,
 } from "../controllers/authentication.controller";
 // 8. On the server side, you can also list all registered sessions using the
 //    getSessionIdFromStorageAll function.
-router.get("/get-user", getUser);
+authenticationRouter.get("/get-user", getUserController);
 
-router.get("/login", login);
+authenticationRouter.post("/login", loginController);
 
-router.get("/logout", logout);
+authenticationRouter.post("/register", registerController);
+
+authenticationRouter.post("/logout", logoutController);
