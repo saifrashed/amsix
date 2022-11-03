@@ -1,14 +1,16 @@
 {
   "name": "ams-ix-backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Express prisma backend for our mobile application",
   "main": "index.js",
   "scripts": {
+    "nodemon": "nodemon index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "author": "",
+  "author": "Bram J, Bram M, Saif R, Tico V, Yeonjae I",
   "license": "ISC",
   "dependencies": {
+    "dotenv": "^16.0.3",
     "express": "^4.18.2",
     "nodemon": "^2.0.20"
   }
