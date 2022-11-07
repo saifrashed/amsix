@@ -15,8 +15,8 @@ export const validateToken = (
   }
 
   try {
-    jwt.verify(token, process.env.JWT_SECRET);
-
+    const decodedJWT = jwt.verify(token, process.env.JWT_SECRET);
+    res.locals.jwt = decodedJWT;
     next();
   } catch (err) {
     res.status(401).json({ msg: "Token is not valid" });

@@ -2,6 +2,7 @@ import express from "express";
 import * as argon from "argon2";
 import { prisma } from "../index";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime";
+import { User } from "@prisma/client";
 
 import * as dotenv from "dotenv";
 const jwt = require("jsonwebtoken");
@@ -11,7 +12,31 @@ export async function loginService() {}
 
 export async function logoutService() {}
 
-export async function getUserService() {}
+export async function getUserService({ email }: { email: string }) {
+  try {
+    const user = await prisma.user.findUnique({
+      where: {
+        email: email,
+      },
+      select: {
+        id: true,
+        createdAt: true,
+        updatedAt: true,
+        email: true,
+        firstName: true,
+        lastName: true,
+        hash: false,
+      },
+    });
+
+    if (!user) return { error: "Can't find user" };
+
+    return { user: user };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error in getUserService" };
+  }
+}
 
 export async function registerService(
   email: string,

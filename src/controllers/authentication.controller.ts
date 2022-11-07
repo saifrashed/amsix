@@ -7,6 +7,7 @@ import {
 } from "../services/authentication.service";
 import { validateEmail } from "../helpers/validateEmail";
 import { validatePassword } from "../helpers/validatePassword";
+
 export async function loginController(
   req: express.Request,
   res: express.Response,
@@ -39,8 +40,12 @@ export async function getUserController(
   next: express.NextFunction
 ) {
   try {
-    // TODO
-    return res.status(200).send("Need to implement service!");
+    const result = await getUserService(res.locals.jwt);
+
+    if (result.error) {
+      res.status(400).send(result.error);
+    }
+    if (result.user) res.status(200).send(result.user);
   } catch (err: any) {
     console.error(`Err while getting`, err.message);
     next(err);
