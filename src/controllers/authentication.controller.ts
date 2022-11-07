@@ -40,6 +40,7 @@ export async function getUserController(
 ) {
   try {
     // TODO
+    return res.status(200).send("Need to implement service!");
   } catch (err: any) {
     console.error(`Err while getting`, err.message);
     next(err);

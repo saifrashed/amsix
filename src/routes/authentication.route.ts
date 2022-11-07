@@ -6,9 +6,10 @@ import {
   getUserController,
   registerController,
 } from "../controllers/authentication.controller";
+import { validateToken } from "../middleware/authentication.middleware";
 // 8. On the server side, you can also list all registered sessions using the
 //    getSessionIdFromStorageAll function.
-authenticationRouter.get("/get-user", getUserController);
+authenticationRouter.get("/get-user", validateToken, getUserController);
 
 authenticationRouter.post("/login", loginController);
 
