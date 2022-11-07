@@ -8,7 +8,24 @@ import * as dotenv from "dotenv";
 const jwt = require("jsonwebtoken");
 dotenv.config();
 
-export async function loginService() {}
+export async function loginService(
+  email: string,
+  password: string
+): Promise<{ access_token?: string; error?: string }> {
+  const user = await prisma.user.findUnique({
+    where: {
+      email: email,
+    },
+  });
+
+  if (!user) return { error: "Can't find user" };
+
+  const isMatch = argon.verify(user.hash, password);
+
+  if (!isMatch) return { error: "Wrong password" };
+
+  return signToken(user.id, user.email);
+}
 
 export async function logoutService() {}
 

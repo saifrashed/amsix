@@ -13,10 +13,26 @@ export async function loginController(
   res: express.Response,
   next: express.NextFunction
 ) {
+  const email = req.body.email;
+  const password = req.body.password;
+
+  if (
+    email === undefined ||
+    password === undefined ||
+    validateEmail(email) !== undefined ||
+    validatePassword(password) !== undefined
+  ) {
+    return res.status(400).send("Bad Request!");
+  }
+
   try {
-    // TODO
+    const result = await loginService(email, password);
+    if (result.error) {
+      res.status(400).send("Bad Request");
+    }
+    if (result.access_token) res.status(200).send(result);
   } catch (err: any) {
-    console.error(`Err while login`, err.message);
+    console.error(`Err while getting`, err.message);
     next(err);
   }
 }
