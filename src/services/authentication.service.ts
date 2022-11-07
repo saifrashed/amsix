@@ -1,9 +1,6 @@
-import express from "express";
 import * as argon from "argon2";
 import { prisma } from "../index";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime";
-import { User } from "@prisma/client";
-
 import * as dotenv from "dotenv";
 const jwt = require("jsonwebtoken");
 dotenv.config();
@@ -27,9 +24,11 @@ export async function loginService(
   return signToken(user.id, user.email);
 }
 
-export async function logoutService() {}
-
-export async function getUserService({ email }: { email: string }) {
+export async function getUserService({
+  email,
+}: {
+  email: string;
+}): Promise<{ user?: {}; error?: string }> {
   try {
     const user = await prisma.user.findUnique({
       where: {

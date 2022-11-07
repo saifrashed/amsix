@@ -1,7 +1,6 @@
 import express from "express";
 import {
   loginService,
-  logoutService,
   registerService,
   getUserService,
 } from "../services/authentication.service";
@@ -27,25 +26,13 @@ export async function loginController(
 
   try {
     const result = await loginService(email, password);
+
     if (result.error) {
       res.status(400).send("Bad Request");
     }
     if (result.access_token) res.status(200).send(result);
   } catch (err: any) {
     console.error(`Err while getting`, err.message);
-    next(err);
-  }
-}
-
-export async function logoutController(
-  req: express.Request,
-  res: express.Response,
-  next: express.NextFunction
-) {
-  try {
-    // TODO
-  } catch (err: any) {
-    console.error(`Err while logout`, err.message);
     next(err);
   }
 }

@@ -62,9 +62,7 @@ $ npx prisma studio
 ### Available Functionalities
 
 - Register
+- Login
+- fetch user
 
 ### Planned For Development
-
-- Login
-- Logout
-- fetch user
