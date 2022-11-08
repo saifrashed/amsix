@@ -63,6 +63,6 @@ $ npx prisma studio
 
 - Register
 - Login
-- fetch user
+- fetch useraa
 
 ### Planned For Development
