@@ -31,7 +31,7 @@ $ git clone <repository>
 $ npm install
 ```
 
-3. Create .env.local file and a .env.test
+3. Create .env file based on the .env.sample
 
 `DATABASE_URL`
 `JWT_SECRET`
