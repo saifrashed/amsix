@@ -48,7 +48,7 @@ $ npm run dev
 Migrate prisma schema
 
 ```shell
-$ npx prisma migrate
+$ npx prisma migrate dev
 ```
 
 ## Run database ui
