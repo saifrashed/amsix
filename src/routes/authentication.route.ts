@@ -1,11 +1,8 @@
 import express from "express";
+import {getUserController, loginController, registerController,} from "../controllers/authentication.controller";
+import {validateToken} from "../middleware/authentication.middleware";
+
 export const authenticationRouter = express.Router();
-import {
-  loginController,
-  getUserController,
-  registerController,
-} from "../controllers/authentication.controller";
-import { validateToken } from "../middleware/authentication.middleware";
 
 authenticationRouter.get("/get-user", validateToken, getUserController);
 
