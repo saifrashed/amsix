@@ -1,5 +1,10 @@
 import express from "express";
-import {createDatapodService, deleteDatapodService, readDatapodService} from "../services/datapod.service";
+import {
+    createDatapodService,
+    deleteDatapodService,
+    readDatapodService,
+    updateDatapodService
+} from "../services/datapod.service";
 
 export async function createDatapodController(
     req: express.Request,
@@ -39,8 +44,9 @@ export async function updateDatapodController(
     next: express.NextFunction
 ) {
     try {
+        const updatedDatapod = await updateDatapodService(req.body)
 
-        res.status(200).send("werkt");
+        res.status(200).send(updatedDatapod);
     } catch (err: any) {
         console.error(`Err while getting`, err.message);
         next(err);
