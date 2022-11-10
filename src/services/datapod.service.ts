@@ -88,7 +88,7 @@ export async function deleteDatapodService(id: number): Promise<{ datapod?: {}; 
         return {datapod: deletedDatapod};
     } catch (error) {
         console.log(error);
-        return {error: "Error in updateDatapod"};
+        return {error: "Error in deleteDatapod"};
     }
 }
 
