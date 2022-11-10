@@ -1,15 +1,20 @@
 import express from "express";
 import {validateToken} from "../middleware/authentication.middleware";
 
-import {createDatapodController, deleteDatapodController, readDatapodController, updateDatapodController} from "../controllers/datapod.controller";
+import {
+    createDatapodController,
+    deleteDatapodController,
+    readDatapodController,
+    updateDatapodController
+} from "../controllers/datapod.controller";
 
 export const datapodRouter = express.Router();
 
 
-datapodRouter.post("/", validateToken, createDatapodController);
+datapodRouter.post("/create-datapod", validateToken, createDatapodController);
 
-datapodRouter.get("/:id", validateToken, readDatapodController);
+datapodRouter.get("/read-datapod/:id", validateToken, readDatapodController);
 
-datapodRouter.put("/:id", validateToken, updateDatapodController);
+datapodRouter.put("/update-datapod/:id", validateToken, updateDatapodController);
 
-datapodRouter.delete("/:id", validateToken, deleteDatapodController);
+datapodRouter.delete("/delete-datapod/:id", validateToken, deleteDatapodController);

@@ -37,7 +37,7 @@ export async function readDatapodService(id: number): Promise<{ datapod?: {}; er
             }
         })
 
-        if (!foundDatapod) return {error: "Can't find datapod"};
+        if (!foundDatapod) return {datapod: {}, error: "Can't find datapod"};
 
         return {datapod: foundDatapod};
     } catch (error) {
@@ -83,7 +83,7 @@ export async function deleteDatapodService(id: number): Promise<{ datapod?: {}; 
             }
         })
 
-        if (!deletedDatapod) return {error: "Can't delete datapod because it doesn't exist"};
+        if (!deletedDatapod) return {datapod: {}, error: "Can't delete datapod because it doesn't exist"};
 
         return {datapod: deletedDatapod};
     } catch (error) {
