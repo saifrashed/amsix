@@ -5,10 +5,11 @@ import {createDatapodController, deleteDatapodController, readDatapodController,
 
 export const datapodRouter = express.Router();
 
-datapodRouter.get("/:id", validateToken, readDatapodController);
 
 datapodRouter.post("/", validateToken, createDatapodController);
 
-datapodRouter.put("/", validateToken, updateDatapodController);
+datapodRouter.get("/:id", validateToken, readDatapodController);
 
-datapodRouter.delete("/", validateToken, deleteDatapodController);
+datapodRouter.put("/:id", validateToken, updateDatapodController);
+
+datapodRouter.delete("/:id", validateToken, deleteDatapodController);

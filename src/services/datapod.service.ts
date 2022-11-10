@@ -7,8 +7,6 @@ dotenv.config();
 export async function createDatapodService(body: {
     title: string,
     description: string,
-    created_at: Date,
-    updated_at: Date,
     userId: number
 }): Promise<{ datapod?: {}; error?: string }> {
     try {
@@ -18,8 +16,6 @@ export async function createDatapodService(body: {
             data: {
                 title: body.title,
                 description: body.description,
-                created_at: body.created_at,
-                updated_at: body.updated_at,
                 userId: body.userId
             }
         });
@@ -50,23 +46,21 @@ export async function readDatapodService(id: number): Promise<{ datapod?: {}; er
     }
 }
 
-export async function updateDatapodService(body: {
-    id: number,
+export async function updateDatapodService(id: number, body: {
     title: string,
     description: string,
-    updated_at: Date,
     userId: number
 }): Promise<{ datapod?: {}; error?: string }> {
     try {
 
         const updatedDatapod = await prisma.datapod.update({
             where: {
-                id: body.id,
+                id: id,
             },
             data: {
                 title: body.title,
                 description: body.description,
-                updated_at: body.updated_at,
+                updated_at: new Date(),
                 userId: body.userId
             },
         })

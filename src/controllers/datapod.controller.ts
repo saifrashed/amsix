@@ -44,7 +44,7 @@ export async function updateDatapodController(
     next: express.NextFunction
 ) {
     try {
-        const updatedDatapod = await updateDatapodService(req.body)
+        const updatedDatapod = await updateDatapodService(Number(req.params.id), req.body)
 
         res.status(200).send(updatedDatapod);
     } catch (err: any) {
