@@ -46,6 +46,20 @@ export async function readDatapodService(id: number): Promise<{ datapod?: {}; er
     }
 }
 
+export async function readDatapodsService(): Promise<{ datapod?: {}; error?: string }> {
+    try {
+
+        const foundDatapod = await prisma.datapod.findMany();
+
+        if (!foundDatapod) return {datapod: {}, error: "Can't find datapod"};
+
+        return {datapod: foundDatapod};
+    } catch (error) {
+        console.log(error);
+        return {error: "Error in readDatapod"};
+    }
+}
+
 export async function updateDatapodService(id: number, body: {
     title: string,
     description: string,
@@ -91,4 +105,24 @@ export async function deleteDatapodService(id: number): Promise<{ datapod?: {}; 
         return {error: "Error in deleteDatapod"};
     }
 }
+
+export async function readMyDatapodsService(id: number): Promise<{ datapods?: {}; error?: string }> {
+    try {
+
+        const foundDatapods = await prisma.datapod.findMany({
+            where: {
+                userId: 2
+            }
+        });
+
+        if (!foundDatapods) return {datapods: {}, error: "Can't find datapod"};
+
+        return {datapods: foundDatapods};
+    } catch (error) {
+        console.log(error);
+        return {error: "Error in readMyDatapods"};
+    }
+}
+
+
 
