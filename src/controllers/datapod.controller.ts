@@ -3,7 +3,9 @@ import {
     createDatapodService,
     deleteDatapodService,
     readDatapodService,
-    updateDatapodService
+    readDatapodsService,
+    updateDatapodService,
+    readMyDatapodsService,
 } from "../services/datapod.service";
 
 export async function createDatapodController(
@@ -30,6 +32,22 @@ export async function readDatapodController(
     try {
 
         const foundDatapod = await readDatapodService(Number(req.params.id))
+
+        res.status(200).send(foundDatapod);
+    } catch (err: any) {
+        console.error(`Err while getting`, err.message);
+        next(err);
+    }
+}
+
+export async function readDatapodsController(
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+) {
+    try {
+
+        const foundDatapod = await readDatapodsService()
 
         res.status(200).send(foundDatapod);
     } catch (err: any) {
@@ -67,3 +85,21 @@ export async function deleteDatapodController(
         next(err);
     }
 }
+
+export async function readMyDatapodsController(
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+) {
+    try {
+
+        const foundDatapods = await readMyDatapodsService(Number(req.params.id))
+
+        res.status(200).send(foundDatapods);
+    } catch (err: any) {
+        console.error(`Err while getting`, err.message);
+        next(err);
+    }
+}
+
+

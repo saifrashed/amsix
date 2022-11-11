@@ -13,7 +13,7 @@ const app = express();
 app.use(express.json());
 app.use("/auth", authenticationRouter);
 app.use("/datapod", datapodRouter);
-app.use("/perm", permissionRouter);
+app.use("/permission", permissionRouter);
 
 app.listen(process.env.PORT, () =>
   console.log(`
