@@ -42,7 +42,7 @@ export async function readDatapodService(id: number): Promise<{ datapod?: {}; er
         return {datapod: foundDatapod};
     } catch (error) {
         console.log(error);
-        return {error: "Error in updateDatapod"};
+        return {error: "Error in readDatapod"};
     }
 }
 
