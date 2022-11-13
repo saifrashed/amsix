@@ -87,7 +87,7 @@ async function signToken(
   };
 
   const token = jwt.sign(payload, process.env.JWT_SECRET, {
-    expiresIn: "360000",
+    expiresIn: "43200000",
   });
 
   return {
