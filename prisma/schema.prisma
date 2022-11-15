@@ -8,16 +8,15 @@ datasource db {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
+  id              Int               @id @default(autoincrement())
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
   email           String            @unique
   hash            String
   firstName       String?
   lastName        String?
-  UsersOnDatapods UsersOnDatapods[]
   Datapod         Datapod[]
+  UsersOnDatapods UsersOnDatapods[]
 }
 
 model Permission {
@@ -31,21 +30,20 @@ model Datapod {
   id              Int               @id @default(autoincrement())
   created_at      DateTime          @default(now())
   updated_at      DateTime?
-
   title           String
   description     String
-  user            User              @relation(fields: [userId], references: [id])
   userId          Int
+  user            User              @relation(fields: [userId], references: [id])
   UsersOnDatapods UsersOnDatapods[]
 }
 
 model UsersOnDatapods {
-  user         User       @relation(fields: [userId], references: [id])
-  userId       Int // relation scalar field (used in the `@relation` attribute above)
-  datapod      Datapod    @relation(fields: [datapodId], references: [id])
-  datapodId    Int // relation scalar field (used in the `@relation` attribute above)
+  userId       Int
+  datapodId    Int
+  permissionId Int
   permission   Permission @relation(fields: [permissionId], references: [id])
-  permissionId Int // relation scalar field (used in the `@relation` attribute above)
+  datapod      Datapod    @relation(fields: [datapodId], references: [id])
+  user         User       @relation(fields: [userId], references: [id])
 
   @@id([userId, datapodId])
 }

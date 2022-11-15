@@ -111,7 +111,7 @@ export async function readMyDatapodsService(id: number): Promise<{ datapods?: {}
 
         const foundDatapods = await prisma.datapod.findMany({
             where: {
-                userId: 2
+                userId: id
             }
         });
 
