@@ -12,8 +12,10 @@ export async function loginController(
   res: express.Response,
   next: express.NextFunction
 ) {
-  const email = req.body.email;
-  const password = req.body.password;
+  const _email: string = req.body.email;
+  const email = _email.toLowerCase(); // make email always lowercase
+
+  const password: string = req.body.password;
 
   if (
     email === undefined ||
@@ -60,7 +62,8 @@ export async function registerController(
   res: express.Response,
   next: express.NextFunction
 ) {
-  const email = req.body.email;
+  const _email: string = req.body.email;
+  const email = _email.toLowerCase(); // make email always lowercase
   const password = req.body.password;
   const confirmPassword = req.body.confirmPassword;
 
