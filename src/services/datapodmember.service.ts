@@ -47,7 +47,7 @@ export async function readMembersOnDatapodService(datapodId: number):
             }
         })
 
-        if (!foundMembers) return {datapodMember: {}, error: "Can't find members"};
+        if (!foundMembers[0]) return {error: "Can't find members on this datapod"};
 
         return {datapodMember: foundMembers};
     } catch (error) {
@@ -66,7 +66,7 @@ export async function readDatapodsOnMemberService(userId: number):
             }
         })
 
-        if (!foundDatapods) return {datapodMember: {}, error: "Can't find datapods"};
+        if (!foundDatapods[0]) return {error: "Can't find datapods shared with this user"};
 
         return {datapodMember: foundDatapods};
     } catch (error) {

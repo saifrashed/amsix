@@ -13,12 +13,10 @@ export async function addMemberOnDatapodController(
 ) {
     try {
 
-        const newMemberOnDatapod = await addMemberOnDatapodService(Number(req.params.datapodId), req.body)
-            if (newMemberOnDatapod.error){
-                res.status(400).send(newMemberOnDatapod);
-            }else{
-                res.status(200).send(newMemberOnDatapod);
-            }
+        const result = await addMemberOnDatapodService(Number(req.params.datapodId), req.body)
+        if (result.error) return res.status(400).send(result);
+        if (result.datapodMember) return res.status(200).send(result);
+        
     } catch (err: any) {
         console.error(`Err while getting`, err.message);
         next(err);
@@ -32,9 +30,10 @@ export async function readMembersOnDatapodController(
 ) {
     try {
 
-        const foundMembersOnDatapods = await readMembersOnDatapodService(Number(req.params.datapodId))
+        const result = await readMembersOnDatapodService(Number(req.params.datapodId))
+        if (result.error) return res.status(400).send(result);
+        if (result.datapodMember) return res.status(200).send(result);
 
-        res.status(200).send(foundMembersOnDatapods);
     } catch (err: any) {
         console.error(`Err while getting`, err.message);
         next(err);
@@ -48,9 +47,10 @@ export async function readDatapodsOnUserController(
 ) {
     try {
 
-        const foundMembersOnDatapods = await readDatapodsOnMemberService(Number(req.params.userId))
-
-        res.status(200).send(foundMembersOnDatapods);
+        const result = await readDatapodsOnMemberService(Number(req.params.userId))
+        if (result.error) return res.status(400).send(result);
+        if (result.datapodMember) return res.status(200).send(result);
+        
     } catch (err: any) {
         console.error(`Err while getting`, err.message);
         next(err);
