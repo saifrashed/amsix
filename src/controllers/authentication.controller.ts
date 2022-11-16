@@ -5,7 +5,7 @@ import {
   getUserService,
 } from "../services/authentication.service";
 import { validateEmail } from "../helpers/validateEmail";
-import { validatePassword } from "../helpers/validatePassword";
+import { isValidPassword } from "../helpers/validatePassword";
 
 export async function loginController(
   req: express.Request,
@@ -21,7 +21,7 @@ export async function loginController(
     email === undefined ||
     password === undefined ||
     validateEmail(email) !== undefined ||
-    validatePassword(password) !== undefined
+    !isValidPassword(password)
   ) {
     return res.status(400).send("Bad Request!");
   }
@@ -73,7 +73,7 @@ export async function registerController(
     password === undefined ||
     confirmPassword === undefined ||
     validateEmail(email) !== undefined ||
-    validatePassword(password) !== undefined
+    !isValidPassword(password)
   ) {
     return res.status(400).send("Bad Request!");
   }
