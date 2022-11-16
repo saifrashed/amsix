@@ -17,7 +17,7 @@ export async function loginService(
 
   if (!user) return { error: "Can't find user" };
 
-  const isMatch = argon.verify(user.hash, password);
+  const isMatch = await argon.verify(user.hash, password);
 
   if (!isMatch) return { error: "Wrong password" };
 

@@ -1,8 +1,9 @@
-export const validatePassword = (value: string) => {
-  let error;
+export const isValidPassword = (value: string): Boolean => {
   // TODO decide on password validation regex
-  if (!/^(?=.*\d).{4,12}$/i.test(value)) {
-    error = "Invalid password";
-  }
-  return error;
+  const lowercaseValue = value.toLowerCase();
+
+  if (value.length < 8) return false;
+  if (lowercaseValue === value) return false;
+
+  return true;
 };
