@@ -6,8 +6,9 @@ export const authenticationRouter = express.Router();
 
 authenticationRouter.get("/get-user", validateToken, getUserController);
 
+authenticationRouter.get("/get-user-by-email/:email", validateToken, getUserByEmailController);
+
 authenticationRouter.post("/login", loginController);
 
 authenticationRouter.post("/register", registerController);
 
-authenticationRouter.get("/get-user-by-email/:email", validateToken, getUserByEmailController);
