@@ -44,6 +44,11 @@ export async function readMembersOnDatapodService(datapodId: number):
         const foundMembers = await prisma.usersOnDatapods.findMany({
             where: {
                 datapodId: datapodId,
+            },
+            include: {
+                user: true,
+                datapod: true,
+                permission: true
             }
         })
 
@@ -63,6 +68,11 @@ export async function readDatapodsOnMemberService(userId: number):
         const foundDatapods = await prisma.usersOnDatapods.findMany({
             where: {
                 userId: userId,
+            },
+            include: {
+                user: true,
+                datapod: true,
+                permission: true
             }
         })
 
