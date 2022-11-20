@@ -150,7 +150,7 @@ export async function readDatapodsOnUserController(
 ) {
     try {
 
-        const result = await readDatapodsOnMemberService(Number(req.params.userId))
+        const result = await readDatapodsOnMemberService(Number(req.params.id))
         if (result.error) return res.status(400).send(result);
         if (result.datapodMember) return res.status(200).send(result);
 

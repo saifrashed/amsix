@@ -181,13 +181,13 @@ export async function readMembersOnDatapodService(datapodId: number):
     }
 }
 
-export async function readDatapodsOnMemberService(userId: number):
+export async function readDatapodsOnMemberService(id: number):
     Promise<{ datapodMember?: {}; error?: string }> {
     try {
 
         const foundDatapods = await prisma.usersOnDatapods.findMany({
             where: {
-                userId: userId,
+                userId: id,
             },
             include: {
                 user: true,
