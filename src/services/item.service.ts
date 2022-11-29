@@ -47,3 +47,35 @@ export async function uploadItemService(body: {
     }
 }
 
+export async function deleteItemService(id: number): Promise<{ item?: {}; error?: string }> {
+    try {
+
+        const itemToDelete = await prisma.item.findUnique({
+            where: {
+                id: id
+            }
+        })
+
+        if (!itemToDelete) return {item: {}, error: "Can't delete item because it doesn't exist"};
+
+        const cloudinaryId = itemToDelete.fileId
+
+        const cloudinaryDeleteResponse = await cloudinary.v2.uploader.destroy(cloudinaryId);
+
+        if(cloudinaryDeleteResponse.result != "ok")  return {item: {}, error: "Can't delete item"};
+
+        const deletedItem = await prisma.item.delete({
+            where: {
+                id: id,
+            }
+        })
+
+        if (!deletedItem) return {item: {}, error: "Can't delete item"};
+
+        return {item: deletedItem};
+
+    } catch (error) {
+        console.log(error);
+        return {error: "Error during upload"};
+    }
+}
