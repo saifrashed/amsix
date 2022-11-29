@@ -54,7 +54,8 @@ model Item {
   filename        String
   mimetype        String
   storageService  String
-  serviceId       Int
+  fileId          String
+  fileUrl         String
   datapodId       Int
   createdAt       DateTime          @default(now())
   datapod         Datapod           @relation(fields: [datapodId], references: [id])
