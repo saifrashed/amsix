@@ -1,5 +1,5 @@
 import express from "express";
-import {readDatapodService} from "../services/datapod.service";
+import {uploadItemService} from "../services/item.service";
 
 export async function uploadItemController(
     req: express.Request,
@@ -7,6 +7,10 @@ export async function uploadItemController(
     next: express.NextFunction
 ) {
     try {
+
+        const newItem = await uploadItemService(req.body)
+
+        res.status(200).send(newItem);
 
 
     } catch (err: any) {

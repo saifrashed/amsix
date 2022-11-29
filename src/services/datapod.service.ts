@@ -35,7 +35,7 @@ export async function readDatapodService(id: number): Promise<{ datapod?: {}; er
         const foundDatapod = await prisma.datapod.findUnique({
             where: {
                 id: id,
-            }
+            },include: {items: true}
         })
 
         if (!foundDatapod) return {datapod: {}, error: "Can't find datapod"};
