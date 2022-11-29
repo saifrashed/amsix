@@ -36,4 +36,3 @@ datapodRouter.post("/add-member/:datapodId", validateToken, addMemberOnDatapodCo
 datapodRouter.get("/read-members/:datapodId", validateToken, readMembersOnDatapodController);
 
 datapodRouter.delete("/delete-member/:datapodId", validateToken, deleteMemberOnDatapodController);
-
