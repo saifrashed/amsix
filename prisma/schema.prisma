@@ -35,6 +35,7 @@ model Datapod {
   userId          Int
   user            User              @relation(fields: [userId], references: [id])
   UsersOnDatapods UsersOnDatapods[]
+  items           Item[]
 }
 
 model UsersOnDatapods {
@@ -46,4 +47,15 @@ model UsersOnDatapods {
   user         User       @relation(fields: [userId], references: [id])
 
   @@id([userId, datapodId])
+}
+
+model Item {
+  id              Int               @id @default(autoincrement())
+  filename        String
+  mimetype        String
+  storageService  String
+  serviceId       Int
+  datapodId       Int
+  createdAt       DateTime          @default(now())
+  datapod         Datapod           @relation(fields: [datapodId], references: [id])
 }
