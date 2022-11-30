@@ -51,8 +51,6 @@ export async function getSharedDatapodsController(
   if (result.datapods) return res.status(200).send(result.datapods);
 }
 
-// LOL
-
 export async function getUsersFromDatapodController(
   req: express.Request,
   res: express.Response

@@ -1,36 +1,21 @@
 import express from "express";
-import {deleteItemService, uploadItemService} from "../services/item.service";
+import { deleteItemService, uploadItemService } from "../services/item.service";
 
 export async function uploadItemController(
-    req: express.Request,
-    res: express.Response,
-    next: express.NextFunction
+  req: express.Request,
+  res: express.Response
 ) {
-    try {
+  const result = await uploadItemService(req, res);
 
-        const newItem = await uploadItemService(req.body)
-
-        res.status(200).send(newItem);
-
-
-    } catch (err: any) {
-        console.error(`Err while getting`, err.message);
-        next(err);
-    }
+  if (result.error) return res.status(400).send(result.error);
+  if (result.item) return res.status(200).send(result.item);
 }
 
 export async function deleteItemController(
-    req: express.Request,
-    res: express.Response,
-    next: express.NextFunction
+  req: express.Request,
+  res: express.Response
 ) {
-    try {
-        const deleteResponse = await deleteItemService(Number(req.params.id))
-
-        res.status(200).send(deleteResponse);
-
-    } catch (err: any) {
-        console.error(`Err while getting`, err.message);
-        next(err);
-    }
+  const result = await deleteItemService(Number(req.params.id));
+  if (result.error) return res.status(400).send(result.error);
+  if (result.item) return res.status(200).send(result.item);
 }

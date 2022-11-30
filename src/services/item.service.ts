@@ -1,81 +1,91 @@
-import {prisma} from "../index";
-import cloudinary from 'cloudinary'
+import { prisma } from "../index";
 
-const { CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET } =
-    process.env
+const cloudinary = require("cloudinary").v2;
 
-cloudinary.v2.config({
-    cloud_name: CLOUDINARY_CLOUD_NAME,
-    api_key: CLOUDINARY_API_KEY,
-    api_secret: CLOUDINARY_API_SECRET,
-    secure: true,
-})
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
+export async function uploadItemService(
+  req: any,
+  res: any
+): Promise<{ item?: {}; error?: string }> {
+  try {
+    const uploadedFile = await cloudinary.uploader.upload(
+      req.file.path,
+      {
+        overwrite: true,
+        invalidate: true,
+      },
+      function (error: any, result: any) {
+        return { item: {}, error: "Can't upload item" };
+      }
+    );
 
-export async function uploadItemService(body: {
-    filename: string,
-    mimetype: string,
-    dataURI: string,
-    datapodId: number
-}): Promise<{ item?: {}; error?: string }> {
-    try {
+    const uploadedItem = await prisma.item.create({
+      data: {
+        filename: req.query.filename,
+        mimetype: req.query.mimetype,
+        storageService: "Cloudinary",
+        fileId: uploadedFile.public_id,
+        fileUrl: uploadedFile.secure_url,
+        datapodId: Number(req.query.datapodId),
+      },
+    });
 
-
-        const uploadedFile = await cloudinary.v2.uploader.upload(body.dataURI, {
-                overwrite: true,
-                invalidate: true,
-            },
-            function (error, result) {
-                return {item: {}, error: "Can't upload item"};
-            });
-
-        const uploadedItem = await prisma.item.create({
-            data: {
-                filename: body.filename,
-                mimetype: body.mimetype,
-                storageService: "Cloudinary",
-                fileId: uploadedFile.public_id,
-                fileUrl: uploadedFile.secure_url,
-                datapodId: body.datapodId
-            }
-        });
-
-        return {item: uploadedItem};
-    } catch (error) {
-        console.log(error);
-        return {error: "Error during upload"};
-    }
+    return { item: uploadedItem };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error during upload" };
+  }
 }
 
-export async function deleteItemService(id: number): Promise<{ item?: {}; error?: string }> {
-    try {
+export async function deleteItemService(
+  id: number
+): Promise<{ item?: {}; error?: string }> {
+  try {
+    const itemToDelete = await prisma.item.findUnique({
+      where: {
+        id: id,
+      },
+    });
 
-        const itemToDelete = await prisma.item.findUnique({
-            where: {
-                id: id
-            }
-        })
+    if (!itemToDelete)
+      return { error: "Can't delete item because it doesn't exist" };
 
-        if (!itemToDelete) return {item: {}, error: "Can't delete item because it doesn't exist"};
+    const cloudinaryId = itemToDelete.fileId;
 
-        const cloudinaryId = itemToDelete.fileId
+    const cloudinaryDeleteResponse = await cloudinary.uploader.destroy(
+      cloudinaryId
+    );
 
-        const cloudinaryDeleteResponse = await cloudinary.v2.uploader.destroy(cloudinaryId);
+    if (cloudinaryDeleteResponse.result == "ok") {
+      const deletedItem = await prisma.item.delete({
+        where: {
+          id: id,
+        },
+      });
+      if (!deletedItem) return { item: {}, error: "Can't delete item" };
 
-        if(cloudinaryDeleteResponse.result != "ok")  return {item: {}, error: "Can't delete item"};
-
-        const deletedItem = await prisma.item.delete({
-            where: {
-                id: id,
-            }
-        })
-
-        if (!deletedItem) return {item: {}, error: "Can't delete item"};
-
-        return {item: deletedItem};
-
-    } catch (error) {
-        console.log(error);
-        return {error: "Error during upload"};
+      return { item: deletedItem };
     }
+
+    if (cloudinaryDeleteResponse.result == "not found") {
+      const deletedItem = await prisma.item.delete({
+        where: {
+          id: id,
+        },
+      });
+      if (!deletedItem) return { item: {}, error: "Can't delete item" };
+
+      return { item: deletedItem };
+    }
+
+    return { item: {}, error: "Can't delete item" };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error during upload" };
+  }
 }
