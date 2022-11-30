@@ -11,12 +11,13 @@ main()
   });
 
 async function main() {
+  //Create users
   const bram = await prisma.user.upsert({
-    where: { email: "alice@prisma.io" },
+    where: { email: "bram@gmail.com" },
     update: {},
     create: {
-      email: "Bram@prisma.io",
-      hash: "ExamplePassword1",
+      email: "bram@gmail.com",
+      hash: "Wachtwoord1",
     },
   });
   const bob = await prisma.user.upsert({
@@ -44,6 +45,7 @@ async function main() {
     },
   });
 
+  // create datapods
   if (bram) {
     const datapod = await prisma.datapod.create({
       data: {
@@ -80,4 +82,25 @@ async function main() {
       },
     });
   }
+
+  const permissionRead = await prisma.permission.create({
+    data: {
+      name: "Read",
+      description: "This person can just read the content of a datapod",
+    },
+  });
+  const permissionWrite = await prisma.permission.create({
+    data: {
+      name: "Write",
+      description:
+        "This person can create, read, update, delete content of the datapod",
+    },
+  });
+  const permissionManage = await prisma.permission.create({
+    data: {
+      name: "Manage",
+      description:
+        "This person can create, read, update, delete content of the datapod and add/remove users to the datapod and delete the datapod itself",
+    },
+  });
 }

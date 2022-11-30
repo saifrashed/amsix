@@ -21,7 +21,7 @@ model User {
 
 model Permission {
   id              Int               @id @default(autoincrement())
-  name            String
+  name            String            @unique
   description     String
   UsersOnDatapods UsersOnDatapods[]
 }
@@ -39,24 +39,26 @@ model Datapod {
 }
 
 model UsersOnDatapods {
-  userId       Int
-  datapodId    Int
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  datapodId Int
+  datapod   Datapod @relation(fields: [datapodId], references: [id])
+
   permissionId Int
   permission   Permission @relation(fields: [permissionId], references: [id])
-  datapod      Datapod    @relation(fields: [datapodId], references: [id])
-  user         User       @relation(fields: [userId], references: [id])
 
   @@id([userId, datapodId])
 }
 
 model Item {
-  id              Int               @id @default(autoincrement())
-  filename        String
-  mimetype        String
-  storageService  String
-  fileId          String
-  fileUrl         String
-  datapodId       Int
-  createdAt       DateTime          @default(now())
-  datapod         Datapod           @relation(fields: [datapodId], references: [id])
+  id             Int      @id @default(autoincrement())
+  filename       String
+  mimetype       String
+  storageService String
+  fileId         String
+  fileUrl        String
+  datapodId      Int
+  createdAt      DateTime @default(now())
+  datapod        Datapod  @relation(fields: [datapodId], references: [id])
 }
