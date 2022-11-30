@@ -3,6 +3,7 @@ import * as dotenv from "dotenv";
 import { Datapod, Prisma } from "@prisma/client";
 import { getUserByEmailService } from "./authentication.service";
 import { Payload } from "../middleware/authentication.middleware";
+import { getRoleService } from "./role.service";
 
 dotenv.config();
 
@@ -16,18 +17,35 @@ export async function createDatapodService(
   try {
     const user = await getUserByEmailService(jtwPayload.email);
 
-    // create datapod
-    const datapod = await prisma.datapod.create({
-      data: {
-        title: title,
-        description: description,
-        users_on_datapod_with_role: {
-          create: [],
-        },
+    // Get role
+    const role = await prisma.role.findUnique({
+      where: {
+        name: "Owner",
       },
     });
 
-    return { datapod: datapod };
+    if (role) {
+      // create datapod
+      const datapod = await prisma.datapod.create({
+        data: {
+          title: title,
+          description: description,
+        },
+      });
+
+      // Make connection
+      const test = await prisma.userOnDatapodwithRole.create({
+        data: {
+          datapodId: datapod.id,
+          userId: jtwPayload.sub,
+          role_name: role.name,
+        },
+      });
+
+      return { datapod: datapod };
+    }
+
+    return { error: "Cant find role" };
   } catch (error) {
     console.log(error);
     return { error: "Error in createDatapod" };

@@ -17,15 +17,10 @@ export async function createDatapodController(
   res: express.Response,
   next: express.NextFunction
 ) {
-  try {
-    const result = await createDatapodService(req.body, res.locals.jwt);
+  const result = await createDatapodService(req.body, res.locals.jwt);
 
-    // if (result.error) return res.status(400).send(result.error);
-    // if (result.datapod) return res.status(200).send(result.datapod);
-  } catch (err: any) {
-    console.error(`Err while getting`, err.message);
-    next(err);
-  }
+  if (result.error) return res.status(400).send(result.error);
+  if (result.datapod) return res.status(200).send(result.datapod);
 }
 
 export async function readDatapodController(
@@ -33,14 +28,10 @@ export async function readDatapodController(
   res: express.Response,
   next: express.NextFunction
 ) {
-  try {
-    const foundDatapod = await readDatapodService(Number(req.params.id));
+  const result = await readDatapodService(Number(req.params.id));
 
-    res.status(200).send(foundDatapod);
-  } catch (err: any) {
-    console.error(`Err while getting`, err.message);
-    next(err);
-  }
+  if (result.error) return res.status(400).send(result.error);
+  if (result.datapod) return res.status(200).send(result.datapod);
 }
 
 export async function readDatapodsController(

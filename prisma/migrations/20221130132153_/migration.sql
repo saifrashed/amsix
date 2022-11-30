@@ -11,8 +11,7 @@ CREATE TABLE "User" (
 
 -- CreateTable
 CREATE TABLE "Role" (
-    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    "name" TEXT NOT NULL,
+    "name" TEXT NOT NULL PRIMARY KEY,
     "description" TEXT NOT NULL
 );
 
@@ -22,21 +21,19 @@ CREATE TABLE "Datapod" (
     "created_at" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" DATETIME NOT NULL,
     "title" TEXT NOT NULL,
-    "description" TEXT NOT NULL,
-    "ownerId" INTEGER NOT NULL,
-    CONSTRAINT "Datapod_ownerId_fkey" FOREIGN KEY ("ownerId") REFERENCES "User" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
+    "description" TEXT NOT NULL
 );
 
 -- CreateTable
 CREATE TABLE "UserOnDatapodwithRole" (
     "userId" INTEGER NOT NULL,
     "datapodId" INTEGER NOT NULL,
-    "roleId" INTEGER NOT NULL,
+    "role_name" TEXT NOT NULL,
 
     PRIMARY KEY ("userId", "datapodId"),
     CONSTRAINT "UserOnDatapodwithRole_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT "UserOnDatapodwithRole_datapodId_fkey" FOREIGN KEY ("datapodId") REFERENCES "Datapod" ("id") ON DELETE RESTRICT ON UPDATE CASCADE,
-    CONSTRAINT "UserOnDatapodwithRole_roleId_fkey" FOREIGN KEY ("roleId") REFERENCES "Role" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
+    CONSTRAINT "UserOnDatapodwithRole_role_name_fkey" FOREIGN KEY ("role_name") REFERENCES "Role" ("name") ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
 -- CreateTable
@@ -54,6 +51,3 @@ CREATE TABLE "Item" (
 
 -- CreateIndex
 CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
-
--- CreateIndex
-CREATE UNIQUE INDEX "Role_name_key" ON "Role"("name");

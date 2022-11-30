@@ -13,10 +13,10 @@ main()
 async function main() {
   //Create users
   const bram = await prisma.user.upsert({
-    where: { email: "bram@gmail.com" },
+    where: { email: "bram@prisma.io" },
     update: {},
     create: {
-      email: "bram@gmail.com",
+      email: "bram@prisma.io",
       hash: "Wachtwoord1",
     },
   });
