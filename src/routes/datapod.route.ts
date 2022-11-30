@@ -3,15 +3,9 @@ import { validateToken } from "../middleware/authentication.middleware";
 
 import {
   createDatapodController,
-  deleteDatapodController,
   getOneDatapodController,
-  readDatapodsController,
-  readMyDatapodsController,
-  updateDatapodController,
-  addMemberOnDatapodController,
-  readMembersOnDatapodController,
-  readDatapodsOnUserController,
-  deleteMemberOnDatapodController,
+  getMyDatapodsController,
+  getSharedDatapodsController,
 } from "../controllers/datapod.controller";
 
 export const datapodRouter = express.Router();
@@ -24,46 +18,51 @@ datapodRouter.get(
   getOneDatapodController
 );
 
-datapodRouter.get("/read-datapods", validateToken, readDatapodsController);
-
-datapodRouter.put(
-  "/update-datapod/:id",
-  validateToken,
-  updateDatapodController
-);
-
-datapodRouter.delete(
-  "/delete-datapod/:id",
-  validateToken,
-  deleteDatapodController
-);
-
+datapodRouter.get("/get-my-datapods", validateToken, getMyDatapodsController);
 datapodRouter.get(
-  "/read-my-datapods/:id",
+  "/get-shared-datapods",
   validateToken,
-  readMyDatapodsController
+  getSharedDatapodsController
 );
 
-datapodRouter.get(
-  "/read-shared-datapods/:id",
-  validateToken,
-  readDatapodsOnUserController
-);
+// datapodRouter.put(
+//   "/update-datapod/:id",
+//   validateToken,
+//   updateDatapodController
+// );
 
-datapodRouter.post(
-  "/add-member/:datapodId",
-  validateToken,
-  addMemberOnDatapodController
-);
+// datapodRouter.delete(
+//   "/delete-datapod/:id",
+//   validateToken,
+//   deleteDatapodController
+// );
 
-datapodRouter.get(
-  "/read-members/:datapodId",
-  validateToken,
-  readMembersOnDatapodController
-);
+// datapodRouter.get(
+//   "/read-my-datapods/:id",
+//   validateToken,
+//   readMyDatapodsController
+// );
 
-datapodRouter.delete(
-  "/delete-member/:datapodId",
-  validateToken,
-  deleteMemberOnDatapodController
-);
+// datapodRouter.get(
+//   "/read-shared-datapods/:id",
+//   validateToken,
+//   readDatapodsOnUserController
+// );
+
+// datapodRouter.post(
+//   "/add-member/:datapodId",
+//   validateToken,
+//   addMemberOnDatapodController
+// );
+
+// datapodRouter.get(
+//   "/read-members/:datapodId",
+//   validateToken,
+//   readMembersOnDatapodController
+// );
+
+// datapodRouter.delete(
+//   "/delete-member/:datapodId",
+//   validateToken,
+//   deleteMemberOnDatapodController
+// );
