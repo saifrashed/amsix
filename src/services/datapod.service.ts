@@ -52,23 +52,29 @@ export async function createDatapodService(
   }
 }
 
-export async function readDatapodService(
-  id: number
+export async function getOneDatapodService(
+  id: number,
+  jtwPayload: Payload
 ): Promise<{ datapod?: {}; error?: string }> {
   try {
-    const foundDatapod = await prisma.datapod.findUnique({
+    const datapod = await prisma.userOnDatapodwithRole.findUnique({
       where: {
-        id: id,
+        userId_datapodId: { userId: jtwPayload.sub, datapodId: id },
       },
-      include: { items: true },
+      include: {
+        datapod: {
+          select: { title },
+        },
+      },
     });
 
-    if (!foundDatapod) return { datapod: {}, error: "Can't find datapod" };
+    console.log("DD", datapod);
+    if (!datapod) return { error: "Can't a datapod that matches your stuff" };
 
-    return { datapod: foundDatapod };
+    return { datapod: datapod };
   } catch (error) {
     console.log(error);
-    return { error: "Error in readDatapod" };
+    return { error: "Error in getOneDatapodService" };
   }
 }
 

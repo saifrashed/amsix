@@ -2,7 +2,7 @@ import express from "express";
 import {
   createDatapodService,
   deleteDatapodService,
-  readDatapodService,
+  getOneDatapodService,
   readDatapodsService,
   updateDatapodService,
   readMyDatapodsService,
@@ -23,12 +23,14 @@ export async function createDatapodController(
   if (result.datapod) return res.status(200).send(result.datapod);
 }
 
-export async function readDatapodController(
+export async function getOneDatapodController(
   req: express.Request,
-  res: express.Response,
-  next: express.NextFunction
+  res: express.Response
 ) {
-  const result = await readDatapodService(Number(req.params.id));
+  const result = await getOneDatapodService(
+    Number(req.params.id),
+    res.locals.jwt
+  );
 
   if (result.error) return res.status(400).send(result.error);
   if (result.datapod) return res.status(200).send(result.datapod);
