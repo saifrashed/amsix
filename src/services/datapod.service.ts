@@ -1,228 +1,252 @@
-import {prisma} from "../index";
+import { prisma } from "../index";
 import * as dotenv from "dotenv";
-import { Prisma } from "@prisma/client";
+import { Datapod, Prisma } from "@prisma/client";
+import { getUserByEmailService } from "./authentication.service";
+import { Payload } from "../middleware/authentication.middleware";
 
 dotenv.config();
 
+export async function createDatapodService(
+  { title, description }: { title: string; description: string },
+  jtwPayload: Payload
+): Promise<{
+  datapod?: any;
+  error?: string;
+}> {
+  try {
+    const user = await getUserByEmailService(jtwPayload.email);
 
-export async function createDatapodService(body: {
-    title: string,
-    description: string,
-    userId: number
-}): Promise<{ datapod?: {}; error?: string }> {
-    try {
+    // create datapod
+    const datapod = await prisma.datapod.create({
+      data: {
+        title: title,
+        description: description,
+        users_on_datapod_with_role: {
+          create: [],
+        },
+      },
+    });
 
-        // create datapod
-        const datapod = await prisma.datapod.create({
-            data: {
-                title: body.title,
-                description: body.description,
-                userId: body.userId
-            }
-        });
-
-
-        return {datapod: datapod};
-    } catch (error) {
-        console.log(error);
-        return {error: "Error in createDatapod"};
-    }
+    return { datapod: datapod };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error in createDatapod" };
+  }
 }
 
-export async function readDatapodService(id: number): Promise<{ datapod?: {}; error?: string }> {
-    try {
+export async function readDatapodService(
+  id: number
+): Promise<{ datapod?: {}; error?: string }> {
+  try {
+    const foundDatapod = await prisma.datapod.findUnique({
+      where: {
+        id: id,
+      },
+      include: { items: true },
+    });
 
-        const foundDatapod = await prisma.datapod.findUnique({
-            where: {
-                id: id,
-            },include: {items: true}
-        })
+    if (!foundDatapod) return { datapod: {}, error: "Can't find datapod" };
 
-        if (!foundDatapod) return {datapod: {}, error: "Can't find datapod"};
-
-        return {datapod: foundDatapod};
-    } catch (error) {
-        console.log(error);
-        return {error: "Error in readDatapod"};
-    }
+    return { datapod: foundDatapod };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error in readDatapod" };
+  }
 }
 
-export async function readDatapodsService(): Promise<{ datapod?: {}; error?: string }> {
-    try {
+export async function readDatapodsService(): Promise<{
+  datapod?: {};
+  error?: string;
+}> {
+  try {
+    const foundDatapod = await prisma.datapod.findMany();
 
-        const foundDatapod = await prisma.datapod.findMany();
+    if (!foundDatapod) return { datapod: {}, error: "Can't find datapod" };
 
-        if (!foundDatapod) return {datapod: {}, error: "Can't find datapod"};
-
-        return {datapod: foundDatapod};
-    } catch (error) {
-        console.log(error);
-        return {error: "Error in readDatapod"};
-    }
+    return { datapod: foundDatapod };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error in readDatapod" };
+  }
 }
 
-export async function updateDatapodService(id: number, body: {
-    title: string,
-    description: string,
-    userId: number
-}): Promise<{ datapod?: {}; error?: string }> {
-    try {
+export async function updateDatapodService(
+  id: number,
+  body: {
+    title: string;
+    description: string;
+    userId: number;
+  }
+): Promise<{ datapod?: {}; error?: string }> {
+  try {
+    const updatedDatapod = await prisma.datapod.update({
+      where: {
+        id: id,
+      },
+      data: {
+        title: body.title,
+        description: body.description,
+        updated_at: new Date(),
+      },
+    });
 
-        const updatedDatapod = await prisma.datapod.update({
-            where: {
-                id: id,
-            },
-            data: {
-                title: body.title,
-                description: body.description,
-                updated_at: new Date(),
-                userId: body.userId
-            },
-        })
-
-
-        return {datapod: updatedDatapod};
-    } catch (error) {
-        console.log(error);
-        return {error: "Error in updateDatapod"};
-    }
+    return { datapod: updatedDatapod };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error in updateDatapod" };
+  }
 }
 
+export async function deleteDatapodService(
+  id: number
+): Promise<{ datapod?: {}; error?: string }> {
+  try {
+    const deletedDatapod = await prisma.datapod.delete({
+      where: {
+        id: id,
+      },
+    });
 
-export async function deleteDatapodService(id: number): Promise<{ datapod?: {}; error?: string }> {
-    try {
+    if (!deletedDatapod)
+      return {
+        datapod: {},
+        error: "Can't delete datapod because it doesn't exist",
+      };
 
-        const deletedDatapod = await prisma.datapod.delete({
-            where: {
-                id: id,
-            }
-        })
-
-        if (!deletedDatapod) return {datapod: {}, error: "Can't delete datapod because it doesn't exist"};
-
-        return {datapod: deletedDatapod};
-    } catch (error) {
-        console.log(error);
-        return {error: "Error in deleteDatapod"};
-    }
+    return { datapod: deletedDatapod };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error in deleteDatapod" };
+  }
 }
 
-export async function readMyDatapodsService(id: number): Promise<{ datapods?: {}; error?: string }> {
-    try {
+export async function readMyDatapodsService(
+  id: number
+): Promise<{ datapods?: {}; error?: string }> {
+  try {
+    const foundDatapods = await prisma.datapod.findMany({
+      where: {
+        // userId: id,
+      },
+    });
 
-        const foundDatapods = await prisma.datapod.findMany({
-            where: {
-                userId: id
-            }
-        });
+    if (!foundDatapods) return { datapods: {}, error: "Can't find datapod" };
 
-        if (!foundDatapods) return {datapods: {}, error: "Can't find datapod"};
-
-        return {datapods: foundDatapods};
-    } catch (error) {
-        console.log(error);
-        return {error: "Error in readMyDatapods"};
-    }
+    return { datapods: foundDatapods };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error in readMyDatapods" };
+  }
 }
 
+export async function addMemberOnDatapodService(
+  datapodId: number,
+  body: {
+    userId: number;
+    permissionId: number;
+  }
+): Promise<{ datapodMember?: {}; error?: string }> {
+  try {
+    // create datapod
+    // const datapodMember = await prisma.userOnDatapodwithRole.create({
+    //   data: {
+    //     datapodId: datapodId,
+    //     userId: body.userId,
+    //     permissionId: body.permissionId,
+    //   },
+    // });
+    const datapodMember = {};
 
-export async function addMemberOnDatapodService(datapodId: number, body: {
-    userId: number,
-    permissionId: number
-}): Promise<{ datapodMember?: {}; error?: string }> {
-    try {
-
-        // create datapod
-        const datapodMember = await prisma.usersOnDatapods.create({
-            data: {
-                datapodId: datapodId,
-                userId: body.userId,
-                permissionId: body.permissionId
-            }
-        });
-
-        return {datapodMember: datapodMember};
-    } catch (error) {
-        if(error instanceof Prisma.PrismaClientKnownRequestError){
-            if(error.code === 'P2003'){
-                console.log(error);
-                return {error: "Cannot find user or datapod."};
-            }else if(error.code === 'P2002'){
-                console.log(error);
-                return {error: "This user already has a permission on this datapod."};
-            }
-        }
+    return { datapodMember: datapodMember };
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      if (error.code === "P2003") {
         console.log(error);
-        return {error: "Error in addMemberOnDatapod"};
+        return { error: "Cannot find user or datapod." };
+      } else if (error.code === "P2002") {
+        console.log(error);
+        return { error: "This user already has a permission on this datapod." };
+      }
     }
+    console.log(error);
+    return { error: "Error in addMemberOnDatapod" };
+  }
 }
 
-export async function readMembersOnDatapodService(datapodId: number):
-    Promise<{ datapodMember?: {}; error?: string }> {
-    try {
+export async function readMembersOnDatapodService(
+  datapodId: number
+): Promise<{ datapodMember?: {}; error?: string }> {
+  try {
+    // const foundMembers = await prisma.usersOnDatapods.findMany({
+    //   where: {
+    //     datapodId: datapodId,
+    //   },
+    //   include: {
+    //     user: true,
+    //     datapod: true,
+    //     permission: true,
+    //   },
+    // });
+    const foundMembers = {};
 
-        const foundMembers = await prisma.usersOnDatapods.findMany({
-            where: {
-                datapodId: datapodId,
-            },
-            include: {
-                user: true,
-                datapod: true,
-                permission: true
-            }
-        })
+    // if (!foundMembers[0])
+    //   return { error: "Can't find members on this datapod" };
 
-        if (!foundMembers[0]) return {error: "Can't find members on this datapod"};
-
-        return {datapodMember: foundMembers};
-    } catch (error) {
-        console.log(error);
-        return {error: "Error in readMembersOnDatapod"};
-    }
+    return { datapodMember: foundMembers };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error in readMembersOnDatapod" };
+  }
 }
 
-export async function readDatapodsOnMemberService(id: number):
-    Promise<{ datapodMember?: {}; error?: string }> {
-    try {
+export async function readDatapodsOnMemberService(
+  id: number
+): Promise<{ datapodMember?: {}; error?: string }> {
+  try {
+    // const foundDatapods = await prisma.usersOnDatapods.findMany({
+    //   where: {
+    //     userId: id,
+    //   },
+    //   include: {
+    //     user: true,
+    //     datapod: true,
+    //     permission: true,
+    //   },
+    // });
+    const foundDatapods = {};
 
-        const foundDatapods = await prisma.usersOnDatapods.findMany({
-            where: {
-                userId: id,
-            },
-            include: {
-                user: true,
-                datapod: true,
-                permission: true
-            }
-        })
+    // if (!foundDatapods[0])
+    //   return { error: "Can't find datapods shared with this user" };
 
-        if (!foundDatapods[0]) return {error: "Can't find datapods shared with this user"};
-
-        return {datapodMember: foundDatapods};
-    } catch (error) {
-        console.log(error);
-        return {error: "Error in readDatapodsOnMember"};
-    }
+    return { datapodMember: foundDatapods };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error in readDatapodsOnMember" };
+  }
 }
 
-export async function deleteMemberOnDatapodService(datapodId: number, userId: number):
-    Promise<{ datapodMember?: {}; error?: string }> {
-    try {
+export async function deleteMemberOnDatapodService(
+  datapodId: number,
+  userId: number
+): Promise<{ datapodMember?: {}; error?: string }> {
+  try {
+    // const deletedDatapod = await prisma.usersOnDatapods.delete({
+    //   where: {
+    //     userId_datapodId: { datapodId, userId },
+    //   },
+    // });
 
-        const deletedDatapod = await prisma.usersOnDatapods.delete({
-            where: {
-                userId_datapodId: {datapodId, userId}
-            }
-        })
+    const deletedDatapod = {};
 
-        if (!deletedDatapod) return {datapodMember: {}, error: "Can't delete datapod because it doesn't exist"};
+    if (!deletedDatapod)
+      return {
+        datapodMember: {},
+        error: "Can't delete datapod because it doesn't exist",
+      };
 
-        return {datapodMember: deletedDatapod};
-    } catch (error) {
-        console.log(error);
-        return {error: "Error in deleteDatapod"};
-    }
+    return { datapodMember: deletedDatapod };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error in deleteDatapod" };
+  }
 }
-
-
-

@@ -45,62 +45,68 @@ async function main() {
     },
   });
 
-  // create datapods
-  if (bram) {
-    const datapod = await prisma.datapod.create({
-      data: {
-        title: "Spotify",
-        description: "My private songs",
-        userId: bram.id,
-      },
-    });
-  }
-  if (saif) {
-    const datapod = await prisma.datapod.create({
-      data: {
-        title: "Youtube",
-        description: "My most watched videos",
-        userId: saif.id,
-      },
-    });
-  }
-  if (bob) {
-    const datapod = await prisma.datapod.create({
-      data: {
-        title: "Passwords",
-        description: "My password vault",
-        userId: bob.id,
-      },
-    });
-  }
-  if (tico) {
-    const datapod = await prisma.datapod.create({
-      data: {
-        title: "Gymtrackings",
-        description: "I like to keep notes of my progress",
-        userId: tico.id,
-      },
-    });
-  }
+  // Create roles
 
-  const permissionRead = await prisma.permission.create({
+  const roleReader = await prisma.role.create({
     data: {
-      name: "Read",
+      name: "Reader",
       description: "This person can just read the content of a datapod",
     },
   });
-  const permissionWrite = await prisma.permission.create({
+  const roleWriter = await prisma.role.create({
     data: {
-      name: "Write",
+      name: "Writer",
       description:
         "This person can create, read, update, delete content of the datapod",
     },
   });
-  const permissionManage = await prisma.permission.create({
+  const roleOwner = await prisma.role.create({
     data: {
-      name: "Manage",
+      name: "Owner",
+      description:
+        "This person can create, read, update, delete content of the datapod and add/remove users to" +
+        " the datapod and delete the datapod itself, this person is also the owner of the datapod",
+    },
+  });
+  const roleManager = await prisma.role.create({
+    data: {
+      name: "Manager",
       description:
         "This person can create, read, update, delete content of the datapod and add/remove users to the datapod and delete the datapod itself",
     },
   });
+
+  // // create datapods
+  // if (bram) {
+  //   const datapod = await prisma.datapod.create({
+  //     data: {
+  //       title: "Spotify",
+  //       description: "My private songs",
+  //     },
+  //   });
+  // }
+  // if (saif) {
+  //   const datapod = await prisma.datapod.create({
+  //     data: {
+  //       title: "Youtube",
+  //       description: "My most watched videos",
+  //     },
+  //   });
+  // }
+  // if (bob) {
+  //   const datapod = await prisma.datapod.create({
+  //     data: {
+  //       title: "Passwords",
+  //       description: "My password vault",
+  //     },
+  //   });
+  // }
+  // if (tico) {
+  //   const datapod = await prisma.datapod.create({
+  //     data: {
+  //       title: "Gymtrackings",
+  //       description: "I like to keep notes of my progress",
+  //     },
+  //   });
+  // }
 }

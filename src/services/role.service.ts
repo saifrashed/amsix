@@ -3,43 +3,42 @@ import * as dotenv from "dotenv";
 
 dotenv.config();
 
-export async function createPermissionService(body: {
+export async function createRoleService(body: {
   name: string;
   description: string;
-}): Promise<{ permission?: {}; error?: string }> {
+}): Promise<{ role?: {}; error?: string }> {
   try {
     // create permission
-    const permission = await prisma.permission.create({
+    const role = await prisma.role.create({
       data: {
         name: body.name,
         description: body.description,
       },
     });
 
-    return { permission: permission };
+    return { role: role };
   } catch (error) {
     console.log(error);
     return { error: "Error in createPermission" };
   }
 }
 
-export async function getPermissionService({
+export async function getRoleService({
   name,
 }: {
   name: string;
-}): Promise<{ permission?: {}; error?: string }> {
+}): Promise<{ role?: {}; error?: string }> {
   console.log(name);
   try {
-    const foundPermission = await prisma.permission.findUnique({
+    const foundRole = await prisma.role.findUnique({
       where: {
         name: name,
       },
     });
 
-    if (!foundPermission)
-      return { permission: {}, error: "Can't find permission" };
+    if (!foundRole) return { role: {}, error: "Can't find permission" };
 
-    return { permission: foundPermission };
+    return { role: foundRole };
   } catch (error) {
     console.log(error);
     return { error: "Error in readPermission" };
