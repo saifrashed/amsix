@@ -6,6 +6,8 @@ import {
   getOneDatapodController,
   getMyDatapodsController,
   getSharedDatapodsController,
+  getUsersFromDatapodController,
+  addUserToDatapodController,
 } from "../controllers/datapod.controller";
 
 export const datapodRouter = express.Router();
@@ -25,44 +27,14 @@ datapodRouter.get(
   getSharedDatapodsController
 );
 
-// datapodRouter.put(
-//   "/update-datapod/:id",
-//   validateToken,
-//   updateDatapodController
-// );
+datapodRouter.post(
+  "/add-user/:datapodId",
+  validateToken,
+  addUserToDatapodController
+);
 
-// datapodRouter.delete(
-//   "/delete-datapod/:id",
-//   validateToken,
-//   deleteDatapodController
-// );
-
-// datapodRouter.get(
-//   "/read-my-datapods/:id",
-//   validateToken,
-//   readMyDatapodsController
-// );
-
-// datapodRouter.get(
-//   "/read-shared-datapods/:id",
-//   validateToken,
-//   readDatapodsOnUserController
-// );
-
-// datapodRouter.post(
-//   "/add-member/:datapodId",
-//   validateToken,
-//   addMemberOnDatapodController
-// );
-
-// datapodRouter.get(
-//   "/read-members/:datapodId",
-//   validateToken,
-//   readMembersOnDatapodController
-// );
-
-// datapodRouter.delete(
-//   "/delete-member/:datapodId",
-//   validateToken,
-//   deleteMemberOnDatapodController
-// );
+datapodRouter.get(
+  "/get-users/:datapodId",
+  validateToken,
+  getUsersFromDatapodController
+);
