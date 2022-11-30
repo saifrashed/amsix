@@ -62,14 +62,12 @@ export async function getOneDatapodService(
         userId_datapodId: { userId: jtwPayload.sub, datapodId: id },
       },
       include: {
-        datapod: {
-          select: { title },
-        },
+        datapod: true,
       },
     });
 
-    console.log("DD", datapod);
-    if (!datapod) return { error: "Can't a datapod that matches your stuff" };
+    if (!datapod)
+      return { error: "Can't find a datapod that matches your stuff" };
 
     return { datapod: datapod };
   } catch (error) {
