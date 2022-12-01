@@ -74,6 +74,5 @@ export async function addUserToDatapodController(
   );
 
   if (result.error) return res.status(400).send(result.error);
-
-  return res.status(200).send();
+  if (result.users) return res.status(200).send(result.users);
 }
