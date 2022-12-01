@@ -51,6 +51,10 @@ export async function getUserService({
                 firstName: true,
                 lastName: true,
                 hash: false,
+                displayName: true,
+                zip: true,
+                city: true,
+                state: true,
             },
         });
 

@@ -12,7 +12,7 @@ export const authenticationRouter = express.Router();
 
 authenticationRouter.get("/get-user", validateToken, getUserController);
 
-authenticationRouter.get("/edit-user", validateToken, editUserController);
+authenticationRouter.post("/edit-user", validateToken, editUserController);
 
 authenticationRouter.get("/get-user-by-email/:email", validateToken, getUserByEmailController);
 
