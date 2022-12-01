@@ -83,6 +83,10 @@ export async function getUserByEmailService(
                 firstName: true,
                 lastName: true,
                 hash: false,
+                displayName: true,
+                zip: true,
+                city: true,
+                state: true,
             },
         });
 
