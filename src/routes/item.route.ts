@@ -9,6 +9,6 @@ const upload = require("../utils/multer");
 
 export const itemRouter = express.Router();
 
-itemRouter.post("/upload/", upload.single("file"), uploadItemController);
+itemRouter.post("/upload-item/", upload.single("file"), uploadItemController);
 
-itemRouter.delete("/delete/:id", validateToken, deleteItemController);
+itemRouter.delete("/delete-item/:id", validateToken, deleteItemController);
