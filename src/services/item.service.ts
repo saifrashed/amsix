@@ -8,6 +8,26 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
+export async function getItemsService(
+    datapodId: number
+): Promise<{ items?: {}; error?: string }> {
+  try {
+    const items = await prisma.item.findMany({
+      where: {
+        datapodId: datapodId,
+      }
+    });
+
+    if (!items) return {error: "Can't find items for some reason"};
+
+    return {items: items};
+  } catch (error) {
+    console.log(error);
+    return {error: "Error in getItemsService"};
+  }
+}
+
+
 export async function uploadItemService(
   req: any,
   res: any
