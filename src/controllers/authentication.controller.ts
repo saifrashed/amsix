@@ -3,7 +3,7 @@ import {
   loginService,
   registerService,
   getUserService,
-  getUserByEmailService,
+  getUserByEmailService, editUserService,
 } from "../services/authentication.service";
 import { validateEmail } from "../helpers/validateEmail";
 import { isValidPassword } from "../helpers/validatePassword";
@@ -87,4 +87,21 @@ export async function registerController(
     res.status(400).send(result.error);
   }
   if (result.access_token) res.status(200).send(result);
+}
+
+export async function editUserController(
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+) {
+  const result = await getUserService(res.locals.jwt);
+
+  try {
+    const updatedUser = await editUserService(req.body, res.locals.jwt);
+    res.status(200).send(updatedUser);
+  } catch (err: any) {
+
+    console.error(`Err while getting`, err.message);
+    next(err);
+  }
 }
