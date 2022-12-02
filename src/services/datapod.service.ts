@@ -182,5 +182,32 @@ export async function addUserToDatapodService(
     }
 }
 
-// TODO Update Role of user on datapod
+export async function updateUserToDatapodService(
+    userId: number,
+    role_name: string,
+    datapodId: number,
+    jtwPayload: Payload
+): Promise<{ users?: {}; error?: string }> {
+    try {
+        const users = await prisma.userOnDatapodwithRole.update({
+            where: {
+                userId_datapodId: {userId, datapodId}
+            },
+            data: {
+                datapodId: datapodId,
+                userId: userId,
+                role_name: role_name,
+            },
+        });
+
+        if (!users) return {error: "Can't find a users for some reason"};
+
+        return {users: users};
+    
+    } catch (error) {
+        console.log(error);
+        return {error: "Error in addUserToDatapodService"};
+    }
+}
+
 // TODO Delete user from specific datapod

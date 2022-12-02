@@ -6,6 +6,7 @@ import {
   getSharedDatapodsService,
   getUsersFromDatapodService,
   addUserToDatapodService,
+  updateUserToDatapodService,
 } from "../services/datapod.service";
 
 export async function createDatapodController(
@@ -69,6 +70,20 @@ export async function addUserToDatapodController(
 ) {
   const result = await addUserToDatapodService(
     req.body.email,
+    Number(req.params.datapodId),
+    res.locals.jwt
+  );
+
+  if (result.error) return res.status(400).send(result.error);
+  if (result.users) return res.status(200).send(result.users);
+}
+export async function updateUserToDatapodController(
+  req: express.Request,
+  res: express.Response
+) {
+  const result = await updateUserToDatapodService(
+    Number(req.body.userId),
+    req.body.role_name,
     Number(req.params.datapodId),
     res.locals.jwt
   );
