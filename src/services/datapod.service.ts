@@ -192,7 +192,7 @@ export async function updateUserToDatapodService(
 
         const user = await prisma.userOnDatapodwithRole.findUnique({
             where: {
-                userId_datapodId: {userId, datapodId}
+                userId_datapodId: {userId: jtwPayload.sub, datapodId}
             },
         });
         if (!user) return {error: "Can't find a user in this datapod"};
