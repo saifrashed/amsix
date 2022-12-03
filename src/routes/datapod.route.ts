@@ -8,7 +8,7 @@ import {
   getSharedDatapodsController,
   getUsersFromDatapodController,
   addUserToDatapodController,
-  updateUserToDatapodController,
+  updateRoleOfUserOnDatapodController,
 } from "../controllers/datapod.controller";
 
 export const datapodRouter = express.Router();
@@ -44,5 +44,5 @@ datapodRouter.get(
 datapodRouter.put(
   "/update-user/:datapodId",
   validateToken,
-  updateUserToDatapodController
+  updateRoleOfUserOnDatapodController
 );
