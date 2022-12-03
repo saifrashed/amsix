@@ -189,20 +189,32 @@ export async function updateUserToDatapodService(
     jtwPayload: Payload
 ): Promise<{ users?: {}; error?: string }> {
     try {
-        const users = await prisma.userOnDatapodwithRole.update({
+
+        const user = await prisma.userOnDatapodwithRole.findUnique({
             where: {
                 userId_datapodId: {userId, datapodId}
             },
-            data: {
-                datapodId: datapodId,
-                userId: userId,
-                role_name: role_name,
-            },
         });
+        if (!user) return {error: "Can't find a user in this datapod"};
 
-        if (!users) return {error: "Can't find a users for some reason"};
+        if (user?.role_name == "Manager" || user?.role_name == "Owner") {
+            const userOnDatapodwithRole = await prisma.userOnDatapodwithRole.update({
+                where: {
+                    userId_datapodId: {userId, datapodId}
+                },
+                data: {
+                    datapodId: datapodId,
+                    userId: userId,
+                    role_name: role_name,
+                },
+            });
 
-        return {users: users};
+            if (!userOnDatapodwithRole) return {error: "Can't find a users for some reason"};
+
+            return {users: userOnDatapodwithRole};
+        }else{
+            return {error: "You don't have permission"};
+        }
     
     } catch (error) {
         console.log(error);
