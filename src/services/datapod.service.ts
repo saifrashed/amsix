@@ -197,7 +197,7 @@ export async function updateRoleOfUserOnDatapodService(
         });
 
         if (user) {
-            if (user?.role_name == "Manager" || user?.role_name == "Owner") {
+            if (user.role_name == "Manager" || user.role_name == "Owner") {
                 const updatedUser = await prisma.userOnDatapodwithRole.update({
                     where: {
                         userId_datapodId: {userId, datapodId}
@@ -210,9 +210,8 @@ export async function updateRoleOfUserOnDatapodService(
                 if (!updatedUser) return {error: "Can't find a users for some reason"};
     
                 return {user: updatedUser};
-            }else{
-                return {error: "You don't have permission"};
             }
+            return {error: "You don't have permission"};
         }
         return {error: "Can't find a user in this datapod"};
     
