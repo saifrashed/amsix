@@ -1,10 +1,13 @@
 import express from "express";
-import { deleteItemService, uploadItemService, getItemsService } from "../services/item.service";
-
+import {
+  deleteItemService,
+  uploadItemService,
+  getItemsService,
+} from "../services/item.service";
 
 export async function getItemsController(
-    req: express.Request,
-    res: express.Response
+  req: express.Request,
+  res: express.Response
 ) {
   const result = await getItemsService(Number(req.params.datapodId));
 
