@@ -1,6 +1,10 @@
 import express from "express";
-import {validateToken} from "../middleware/authentication.middleware";
-import {deleteItemController, getItemsController, uploadItemController} from "../controllers/item.controller";
+import { validateToken } from "../middleware/authentication.middleware";
+import {
+  deleteItemController,
+  getItemsController,
+  uploadItemController,
+} from "../controllers/item.controller";
 
 const upload = require("../utils/multer");
 
