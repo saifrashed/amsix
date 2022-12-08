@@ -231,9 +231,25 @@ export async function deleteUserOnDatapodService(
         userId_datapodId: { userId: jtwPayload.sub, datapodId },
       },
     });
+    const targetUser = await prisma.userOnDatapodwithRole.findUnique({
+      where: {
+        userId_datapodId: { userId, datapodId },
+      },
+    });
+    const ownerCountInDatapod = await prisma.userOnDatapodwithRole.count({
+      where: {
+        datapodId: datapodId,
+        role_name: "Owner",
+      },
+    });
 
-    if (user) {
-      if (user.role_name == "Manager" || user.role_name == "Owner") {
+    if (user && targetUser) {
+      //Case 1: When the requesting user is Owner
+      if (user.role_name == "Owner") {
+        // Check the Owner count of the target datapod
+        if (targetUser.role_name == "Owner" && ownerCountInDatapod < 2)
+            return { error: "There should be one owner in the Datapod at least"};
+
         const deletedUser = await prisma.userOnDatapodwithRole.delete({
           where: {
             userId_datapodId: { userId, datapodId },
@@ -245,12 +261,28 @@ export async function deleteUserOnDatapodService(
 
         return { user: deletedUser };
       }
+
+      //Case 2: When the requesting user is Manager
+      if (user.role_name == "Manager") {
+        if (targetUser.role_name == "Owner")
+          return { error: "Manager can't delete an Owner" };
+        const deletedUser = await prisma.userOnDatapodwithRole.delete({
+          where: {
+            userId_datapodId: { userId, datapodId },
+          },
+        });
+        if (!deletedUser)
+          return { error: "Can't delete a user for some reason" };
+        return { user: deletedUser };
+      }
+
+      //Case 3: When the requesting user is neither Manager or Owner
       return { error: "You don't have permission" };
     }
-    return { error: "Can't find a user in this datapod" };
+    
+    return { error: "Can't find a user" };
   } catch (error) {
     console.log(error);
     return { error: "Error in deleteUserOnDatapodService" };
   }
 }
-
