@@ -207,7 +207,7 @@ export async function updateRoleOfUserOnDatapodService(
         });
 
         if (!updatedUser)
-          return { error: "Can't find a users for some reason" };
+          return { error: "Can't update a user for some reason" };
 
         return { user: updatedUser };
       }
@@ -220,4 +220,37 @@ export async function updateRoleOfUserOnDatapodService(
   }
 }
 
-// TODO Delete user from specific datapod
+export async function deleteUserOnDatapodService(
+  userId: number,
+  datapodId: number,
+  jtwPayload: Payload
+): Promise<{ user?: {}; error?: string }> {
+  try {
+    const user = await prisma.userOnDatapodwithRole.findUnique({
+      where: {
+        userId_datapodId: { userId: jtwPayload.sub, datapodId },
+      },
+    });
+
+    if (user) {
+      if (user.role_name == "Manager" || user.role_name == "Owner") {
+        const deletedUser = await prisma.userOnDatapodwithRole.delete({
+          where: {
+            userId_datapodId: { userId, datapodId },
+          },
+        });
+
+        if (!deletedUser)
+          return { error: "Can't delete a user for some reason" };
+
+        return { user: deletedUser };
+      }
+      return { error: "You don't have permission" };
+    }
+    return { error: "Can't find a user in this datapod" };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error in deleteUserOnDatapodService" };
+  }
+}
+
