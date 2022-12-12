@@ -120,45 +120,10 @@ export async function registerService(
   } catch (error) {
     if (error instanceof PrismaClientKnownRequestError) {
       if (error.code === "P2002") {
-        return { error: "Credentials taken" };
+        return {error: "Credentials taken"};
       }
     }
-    return { error: "Error in registerService" };
-  }
-}
-
-export async function editUserService(
-  body: {
-    firstName: string;
-    lastName: string;
-    displayName: string;
-    zip: string;
-    city: string;
-    state: string;
-  },
-  jtwPayload: Payload
-): Promise<{ user?: {}; error?: string }> {
-  try {
-    console.log("Editing user...");
-
-    const editedUser = await prisma.user.update({
-      where: {
-        email: jtwPayload.email,
-      },
-      data: {
-        firstName: body.firstName,
-        lastName: body.lastName,
-        displayName: body.displayName,
-        zip: body.zip,
-        city: body.city,
-        state: body.state,
-      },
-    });
-
-    return { user: editedUser };
-  } catch (error) {
-    console.log(error);
-    return { error: "Error in updateUser" };
+    return {error: "Error in registerService"};
   }
 }
 
