@@ -55,6 +55,7 @@ export async function getUserService({
         zip: true,
         city: true,
         state: true,
+        profilePicture: true,
       },
     });
 
@@ -87,6 +88,7 @@ export async function getUserByEmailService(
         zip: true,
         city: true,
         state: true,
+        profilePicture: true,
       },
     });
 

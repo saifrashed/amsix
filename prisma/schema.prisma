@@ -19,6 +19,7 @@ model User {
   zip                String?
   city               String?
   state              String?
+  profilePicture     String?
   datapods_with_role UserOnDatapodwithRole[]
 }
 
