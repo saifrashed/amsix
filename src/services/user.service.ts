@@ -12,6 +12,74 @@ cloudinary.config({
 const jwt = require("jsonwebtoken");
 dotenv.config();
 
+export async function getUserService({
+                                         email,
+                                     }: {
+    email: string;
+}): Promise<{ user?: {}; error?: string }> {
+    try {
+        const user = await prisma.user.findUnique({
+            where: {
+                email: email,
+            },
+            select: {
+                id: true,
+                createdAt: true,
+                updatedAt: true,
+                email: true,
+                firstName: true,
+                lastName: true,
+                hash: false,
+                displayName: true,
+                zip: true,
+                city: true,
+                state: true,
+                profilePicture: true,
+            },
+        });
+
+        if (!user) return {error: "Can't find user"};
+
+        return {user: user};
+    } catch (error) {
+        console.log(error);
+        return {error: "Error in getUserService"};
+    }
+}
+
+export async function getUserByEmailService(
+    email: string
+): Promise<{ user?: {}; error?: string }> {
+    try {
+        const user = await prisma.user.findUnique({
+            where: {
+                email: email,
+            },
+            select: {
+                id: true,
+                createdAt: true,
+                updatedAt: true,
+                email: true,
+                firstName: true,
+                lastName: true,
+                hash: false,
+                displayName: true,
+                zip: true,
+                city: true,
+                state: true,
+                profilePicture: true,
+            },
+        });
+
+        if (!user) return {error: "Can't find user"};
+
+        return {user: user};
+    } catch (error) {
+        console.log(error);
+        return {error: "Error in getUserService"};
+    }
+}
+
 export async function uploadProfilePictureService(
     req: any,
     res: any,
