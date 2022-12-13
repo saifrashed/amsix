@@ -1,7 +1,7 @@
 import { prisma } from "../index";
 import * as dotenv from "dotenv";
-import { getUserByEmailService } from "./authentication.service";
 import { Payload } from "../middleware/authentication.middleware";
+import {getUserByEmailService} from "./user.service";
 
 dotenv.config();
 
