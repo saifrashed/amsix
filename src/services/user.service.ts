@@ -30,7 +30,6 @@ export async function getUserService({
                 firstName: true,
                 lastName: true,
                 hash: false,
-                displayName: true,
                 zip: true,
                 city: true,
                 state: true,
@@ -63,7 +62,6 @@ export async function getUserByEmailService(
                 firstName: true,
                 lastName: true,
                 hash: false,
-                displayName: true,
                 zip: true,
                 city: true,
                 state: true,
@@ -117,7 +115,6 @@ export async function editUserService(
     body: {
         firstName: string;
         lastName: string;
-        displayName: string;
         zip: string;
         city: string;
         state: string;
@@ -134,7 +131,6 @@ export async function editUserService(
             data: {
                 firstName: body.firstName,
                 lastName: body.lastName,
-                displayName: body.displayName,
                 zip: body.zip,
                 city: body.city,
                 state: body.state,
