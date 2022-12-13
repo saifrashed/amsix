@@ -233,6 +233,12 @@ export async function updateRoleOfUserOnDatapodService(
             return { error: "Can't update an Owner as a Manager" };
           }
 
+          if (user.role_name === "Manager" && role_name === "Owner") {
+            return {
+              error: "Can't update someone to Owner status as a Manager",
+            };
+          }
+
           const updatedUser = await prisma.userOnDatapodwithRole.update({
             where: {
               userId_datapodId: { userId, datapodId },
