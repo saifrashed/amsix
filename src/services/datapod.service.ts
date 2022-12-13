@@ -219,19 +219,35 @@ export async function updateRoleOfUserOnDatapodService(
 
     if (user) {
       if (user.role_name == "Manager" || user.role_name == "Owner") {
-        const updatedUser = await prisma.userOnDatapodwithRole.update({
+        const userToBeUpdated = await prisma.userOnDatapodwithRole.findUnique({
           where: {
             userId_datapodId: { userId, datapodId },
           },
-          data: {
-            role_name: role_name,
-          },
         });
 
-        if (!updatedUser)
-          return { error: "Can't update a user for some reason" };
+        if (userToBeUpdated) {
+          if (
+            userToBeUpdated.role_name === "Owner" &&
+            user.role_name === "Manager"
+          ) {
+            return { error: "Can't update an Owner as a Manager" };
+          }
 
-        return { user: updatedUser };
+          const updatedUser = await prisma.userOnDatapodwithRole.update({
+            where: {
+              userId_datapodId: { userId, datapodId },
+            },
+            data: {
+              role_name: role_name,
+            },
+          });
+
+          if (!updatedUser)
+            return { error: "Can't update a user for some reason" };
+
+          return { user: updatedUser };
+        }
+        return { error: "Can't update a user for some reason" };
       }
       return { error: "You don't have permission" };
     }
