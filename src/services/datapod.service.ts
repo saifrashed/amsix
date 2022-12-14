@@ -98,7 +98,11 @@ export async function getSharedDatapodsService(
     const datapods = await prisma.datapod.findMany({
       where: {
         users_on_datapod_with_role: {
-          some: { userId: jtwPayload.sub, NOT: { role_name: "Owner" } },
+          some: {
+            userId: jtwPayload.sub,
+            roleExpireDate: { gt: new Date() },
+            NOT: { role_name: "Owner" },
+          },
         },
       },
     });
