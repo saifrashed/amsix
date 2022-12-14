@@ -21,37 +21,24 @@ export async function createDatapodService(
   error?: string;
 }> {
   try {
-    const user = await getUserByEmailService(jtwPayload.email);
-
-    // Get role
-    const role = await prisma.role.findUnique({
-      where: {
-        name: "Owner",
+    // create datapod
+    const datapod = await prisma.datapod.create({
+      data: {
+        title: title,
+        description: description,
       },
     });
 
-    if (role) {
-      // create datapod
-      const datapod = await prisma.datapod.create({
-        data: {
-          title: title,
-          description: description,
-        },
-      });
+    // Make connection
+    await prisma.userOnDatapodwithRole.create({
+      data: {
+        datapodId: datapod.id,
+        userId: jtwPayload.sub,
+        role_name: "Owner",
+      },
+    });
 
-      // Make connection
-      const test = await prisma.userOnDatapodwithRole.create({
-        data: {
-          datapodId: datapod.id,
-          userId: jtwPayload.sub,
-          role_name: role.name,
-        },
-      });
-
-      return { datapod: datapod };
-    }
-
-    return { error: "Cant find role" };
+    return { datapod: datapod };
   } catch (error) {
     console.log(error);
     return { error: "Error in createDatapod" };
@@ -161,43 +148,59 @@ export async function getUsersFromDatapodService(
   }
 }
 
-// TODO Check if user is allowed to add >.<
 export async function addUserToDatapodService(
   email: string,
   datapodId: number,
   jtwPayload: Payload
 ): Promise<{ users?: {}; error?: string }> {
   try {
-    const user = await prisma.user.findUnique({
+    const invitingUser = await prisma.userOnDatapodwithRole.findUnique({
       where: {
-        email: email,
-      },
-      select: {
-        id: true,
-        createdAt: true,
-        updatedAt: true,
-        email: true,
-        firstName: true,
-        lastName: true,
-        hash: false,
+        userId_datapodId: { userId: jtwPayload.sub, datapodId },
       },
     });
 
-    if (user) {
-      const users = await prisma.userOnDatapodwithRole.create({
-        data: {
-          datapodId: datapodId,
-          userId: user.id,
-          role_name: "Reader",
+    if (
+      invitingUser?.role_name === "Owner" ||
+      invitingUser?.role_name === "Manager"
+    ) {
+      const user = await prisma.user.findUnique({
+        where: {
+          email: email,
+        },
+        select: {
+          id: true,
+          createdAt: true,
+          updatedAt: true,
+          email: true,
+          firstName: true,
+          lastName: true,
+          hash: false,
         },
       });
 
-      if (!users) return { error: "Can't find a users for some reason" };
+      if (user) {
+        const date = new Date();
+        date.setDate(date.getDate() + 7);
 
-      return { users: users };
+        const users = await prisma.userOnDatapodwithRole.create({
+          data: {
+            datapodId: datapodId,
+            userId: user.id,
+            role_name: "Reader",
+            roleExpireDate: date,
+          },
+        });
+
+        if (!users) return { error: "Can't find a users for some reason" };
+
+        return { users: users };
+      }
+
+      return { error: "Cant find user by email" };
     }
 
-    return { error: "Cant find user by email" };
+    return { error: "User is not allowed to update" };
   } catch (error) {
     console.log(error);
     return { error: "Error in addUserToDatapodService" };
@@ -239,12 +242,16 @@ export async function updateRoleOfUserOnDatapodService(
             };
           }
 
+          const date = new Date();
+          date.setDate(date.getDate() + 7);
+
           const updatedUser = await prisma.userOnDatapodwithRole.update({
             where: {
               userId_datapodId: { userId, datapodId },
             },
             data: {
               role_name: role_name,
+              roleExpireDate: role_name === "Owner" ? null : date,
             },
           });
 
