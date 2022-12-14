@@ -1,6 +1,6 @@
 # AMS-IX Backend
 
-A Express backend for an android kotlin app
+This project is an Express.js server with a Prisma client that manages data storage in "datapods". A datapod is a logical container for storing data, and this server provides a set of RESTful APIs for creating, reading, updating, and deleting datapods and their data.
 
 # Overview of our current tech stack
 
