@@ -10,6 +10,7 @@ export interface GetUserResponse {
   userId: number;
   datapodId: number;
   role_name: string;
+  roleExpireDate: null | Date;
   user: User;
 }
 
@@ -118,7 +119,18 @@ export async function getUsersFromDatapodService(
   try {
     const users = await prisma.userOnDatapodwithRole.findMany({
       where: {
-        datapodId: datapodId,
+        OR: [
+          {
+            datapodId: datapodId,
+            roleExpireDate: {
+              gt: new Date(),
+            },
+          },
+          {
+            datapodId: datapodId,
+            roleExpireDate: null,
+          },
+        ],
       },
       include: {
         user: true,
