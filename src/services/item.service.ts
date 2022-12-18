@@ -43,6 +43,10 @@ export async function uploadItemService(
             resource_type = "video";
         }
 
+        if (req.file["originalname"].endsWith(".pdf")) {
+            resource_type = "raw";
+        }
+
         const uploadedVideo = await cloudinary.uploader.upload(
             req.file.path,
             {
