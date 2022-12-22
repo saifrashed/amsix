@@ -40,6 +40,7 @@ model Datapod {
   updated_at                 DateTime                @updatedAt
   title                      String
   description                String
+  backgroundPhoto            String?
   users_on_datapod_with_role UserOnDatapodwithRole[]
   items                      Item[]
 }

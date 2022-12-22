@@ -10,6 +10,7 @@ import {
   addUserToDatapodController,
   updateRoleOfUserOnDatapodController,
   deleteUserOnDatapodController,
+  uploadBackgroundPhotoController,
 } from "../controllers/datapod.controller";
 
 export const datapodRouter = express.Router();
@@ -53,3 +54,11 @@ datapodRouter.delete(
   validateToken,
   deleteUserOnDatapodController
 );
+
+const upload = require("../utils/multer");
+
+datapodRouter.post(
+  "/upload-background-photo/:datapodId", 
+  upload.single("file"), 
+  validateToken, 
+  uploadBackgroundPhotoController);

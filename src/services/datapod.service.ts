@@ -3,6 +3,13 @@ import * as dotenv from "dotenv";
 import { Payload } from "../middleware/authentication.middleware";
 import { getUserByEmailService } from "./user.service";
 import { User } from "@prisma/client";
+import { v2 as cloudinary } from "cloudinary";
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 dotenv.config();
 
@@ -346,5 +353,51 @@ export async function deleteUserOnDatapodService(
   } catch (error) {
     console.log(error);
     return { error: "Error in deleteUserOnDatapodService" };
+  }
+}
+
+export async function uploadBackgroundPhotoService(
+  req: any,
+  datapodId: number,
+  res: any,
+  jwtPayload: Payload
+): Promise<{ backgroundPhoto?: {}; error?: string }> {
+  try {
+    const user = await prisma.userOnDatapodwithRole.findUnique({
+      where: {
+        userId_datapodId: { userId: jwtPayload.sub, datapodId },
+      },
+    });
+
+    if (user) {
+      if (user.role_name == "Manager" || user.role_name == "Owner") {
+        const uploadedFile = await cloudinary.uploader.upload(
+          req.file.path,
+          {
+            overwrite: true,
+            invalidate: true,
+          },
+          function (error: any, result: any) {
+            return { backgroundPhoto: {}, error: "Can't upload item" };
+          }
+        );
+
+        const uploadedBackgroundPhoto = await prisma.datapod.update({
+          where: {
+            id: datapodId,
+          },
+          data: {
+            backgroundPhoto: uploadedFile.secure_url,
+          },
+        });
+
+        return { backgroundPhoto: uploadedBackgroundPhoto };
+      }
+      return { error: "You don't have permission" };
+    }
+    return { error: "Can't find a user in this datapod" };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error during upload" };
   }
 }
