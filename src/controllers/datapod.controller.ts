@@ -8,6 +8,7 @@ import {
   addUserToDatapodService,
   updateRoleOfUserOnDatapodService,
   deleteUserOnDatapodService,
+  uploadBackgroundPhotoService,
 } from "../services/datapod.service";
 
 export async function createDatapodController(
@@ -107,4 +108,19 @@ export async function deleteUserOnDatapodController(
 
   if (result.error) return res.status(400).send(result.error);
   if (result.user) return res.status(200).send(result.user);
+}
+
+export async function uploadBackgroundPhotoController(
+  req: express.Request,
+  res: express.Response,
+  next: express.NextFunction
+) {
+  const result = await uploadBackgroundPhotoService(
+    req, 
+    Number(req.params.datapodId),
+    res, 
+    res.locals.jwt);
+
+  if (result.error) return res.status(400).send(result.error);
+  if (result.backgroundPhoto) return res.status(200).send(result.backgroundPhoto);
 }
