@@ -9,6 +9,8 @@ import {
   updateRoleOfUserOnDatapodService,
   deleteUserOnDatapodService,
   uploadBackgroundPhotoService,
+    searchSharedDatapodsService,
+    searchMyDatapodsService
 } from "../services/datapod.service";
 
 export async function createDatapodController(
@@ -53,6 +55,31 @@ export async function getSharedDatapodsController(
   if (result.error) return res.status(400).send(result.error);
   if (result.datapods) return res.status(200).send(result.datapods);
 }
+
+
+export async function searchMyDatapodsController(
+    req: express.Request,
+    res: express.Response
+) {
+
+  const result = await searchMyDatapodsService(res.locals.jwt, String(req.query.query));
+
+  if (result.error) return res.status(400).send(result.error);
+  if (result.datapods) return res.status(200).send(result.datapods);
+}
+
+export async function searchSharedDatapodsController(
+    req: express.Request,
+    res: express.Response
+) {
+
+  const result = await searchSharedDatapodsService(res.locals.jwt, String(req.query.query));
+
+  if (result.error) return res.status(400).send(result.error);
+  if (result.datapods) return res.status(200).send(result.datapods);
+}
+
+
 
 export async function getUsersFromDatapodController(
   req: express.Request,
