@@ -123,6 +123,62 @@ export async function getSharedDatapodsService(
   }
 }
 
+
+export async function searchMyDatapodsService(
+    jtwPayload: Payload,
+    query?: string
+): Promise<{ datapods?: {}; error?: string }> {
+  try {
+    const datapods = await prisma.datapod.findMany({
+      where: {
+        title: {
+          contains: query
+        },
+        users_on_datapod_with_role: {
+          some: { userId: jtwPayload.sub, role_name: { contains: "Owner" } },
+        },
+      },
+    });
+
+    if (!datapods) return { datapods: [] };
+
+    return { datapods: datapods };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error in searchMyDatapodsService" };
+  }
+}
+
+export async function searchSharedDatapodsService(
+    jtwPayload: Payload,
+    query?: string
+): Promise<{ datapods?: {}; error?: string }> {
+  try {
+    const datapods = await prisma.datapod.findMany({
+      where: {
+        title: {
+          contains: query
+        },
+        users_on_datapod_with_role: {
+          some: {
+            userId: jtwPayload.sub,
+            roleExpireDate: { gt: new Date() },
+            NOT: { role_name: "Owner" },
+          },
+        },
+      },
+    });
+
+    if (!datapods) return { datapods: [] };
+
+    return { datapods: datapods };
+  } catch (error) {
+    console.log(error);
+    return { error: "Error in searchSharedDatapodsService" };
+  }
+}
+
+
 export async function getUsersFromDatapodService(
   datapodId: number,
   jtwPayload: Payload
