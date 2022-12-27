@@ -115,8 +115,9 @@ export async function updateRoleOfUserOnDatapodController(
   const result = await updateRoleOfUserOnDatapodService(
     Number(req.body.userId),
     req.body.role_name,
+      req.body.expiration_date,
     Number(req.params.datapodId),
-    res.locals.jwt
+    res.locals.jwt,
   );
 
   if (result.error) return res.status(400).send(result.error);
