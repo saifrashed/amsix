@@ -10,8 +10,7 @@ import {
   addUserToDatapodController,
   updateRoleOfUserOnDatapodController,
   deleteUserOnDatapodController,
-    searchMyDatapodsController,
-    searchSharedDatapodsController
+  uploadBackgroundPhotoController,
 } from "../controllers/datapod.controller";
 
 export const datapodRouter = express.Router();
@@ -31,15 +30,6 @@ datapodRouter.get(
   validateToken,
   getSharedDatapodsController
 );
-
-datapodRouter.get("/search-my-datapods", validateToken, searchMyDatapodsController);
-
-datapodRouter.get(
-    "/search-shared-datapods",
-    validateToken,
-    searchSharedDatapodsController
-);
-
 
 datapodRouter.post(
   "/add-user/:datapodId",
@@ -64,3 +54,11 @@ datapodRouter.delete(
   validateToken,
   deleteUserOnDatapodController
 );
+
+const upload = require("../utils/multer");
+
+datapodRouter.post(
+  "/upload-background-photo/:datapodId", 
+  upload.single("file"), 
+  validateToken, 
+  uploadBackgroundPhotoController);
