@@ -1,0 +1,609 @@
+{
+	"info": {
+		"_postman_id": "ec2d3594-9821-4421-ba1d-b996f5bc9cb2",
+		"name": "AMS-IX",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"Bram@gmail.com\",\n    \"password\":\"Wachtwoord1\",\n    \"confirmPassword\":\"Wachtwoord1\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"Test@gmail.com\",\n    \"password\":\"Wachtwoord1\",\n    \"confirmPassword\":\"Wachtwoord1\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/auth/get-user",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"auth",
+						"get-user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login User",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"bram@gmail.com\",\n    \"password\":\"Wachtwoord1\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Role",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjUsImVtYWlsIjoiYnJhbUBnbWFpbC5jb20iLCJpYXQiOjE2Njk4MDA1NzAsImV4cCI6MTY2OTg0Mzc3MH0.CxUXsjMjpg9CW4UD8FRyFaP-0dKZUy2qRsP8H37mGsg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Owner\",\n    \"description\":\"Is the Owner of the datapod\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/role/create-role",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"role",
+						"create-role"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Datapod",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjcsImVtYWlsIjoidGljb0BnbWFpbC5jb20iLCJpYXQiOjE2Njk4MjM3MTYsImV4cCI6MTY2OTg2NjkxNn0.Eh_f0fD5DBHzBQqA6uiJ2LsKwgDULeXZuPlGzMIbz1E",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Discord\",\n    \"description\":\"Cool\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/datapod/create-datapod",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"datapod",
+						"create-datapod"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add User to datapod",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjcsImVtYWlsIjoidGljb0BnbWFpbC5jb20iLCJpYXQiOjE2Njk4MjM3MTYsImV4cCI6MTY2OTg2NjkxNn0.Eh_f0fD5DBHzBQqA6uiJ2LsKwgDULeXZuPlGzMIbz1E",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"saif@gmail.com\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/datapod/add-user/:datapodId",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"datapod",
+						"add-user",
+						":datapodId"
+					],
+					"variable": [
+						{
+							"key": "datapodId",
+							"value": "5"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get One Datapod",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjYsImVtYWlsIjoiYnJhbUBnbWFpbC5jb20iLCJpYXQiOjE2Njk4MTczMjcsImV4cCI6MTY2OTg2MDUyN30.xcqIyChELimpdFttD7sPiSTAupAuvndTfZgnY8idr4Y",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Spotify\",\n    \"description\":\"Cool\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/datapod/get-one-datapod/:id",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"datapod",
+						"get-one-datapod",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "4"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get My Datapods",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjUsImVtYWlsIjoic2FpZkBnbWFpbC5jb20iLCJpYXQiOjE2Njk4MTgyNzQsImV4cCI6MTY2OTg2MTQ3NH0.gbCpW5OCVNd-f0EANryod3t2u4_pyvJuwdP6T_aNKMk",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Spotify\",\n    \"description\":\"Cool\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/datapod/get-shared-datapods",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"datapod",
+						"get-shared-datapods"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get My Datapods Search",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjE0LCJlbWFpbCI6ImJyYW1AZ21haWwuY29tIiwiaWF0IjoxNjcxNzA1NTY5LCJleHAiOjE2NzE3NDg3Njl9.nHNCdvu8YBP_mcoinIbVHkBxrcWpgVXUMj3dpucjbGE",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Spotify\",\n    \"description\":\"Cool\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/datapod/get-my-datapods?query=Discord",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"datapod",
+						"get-my-datapods"
+					],
+					"query": [
+						{
+							"key": "query",
+							"value": "Discord"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Shared Datapods",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjUsImVtYWlsIjoic2FpZkBnbWFpbC5jb20iLCJpYXQiOjE2Njk4MTgyNzQsImV4cCI6MTY2OTg2MTQ3NH0.gbCpW5OCVNd-f0EANryod3t2u4_pyvJuwdP6T_aNKMk",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Spotify\",\n    \"description\":\"Cool\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/datapod/get-shared-datapods",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"datapod",
+						"get-shared-datapods"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Shared Datapods Search",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjUsImVtYWlsIjoic2FpZkBnbWFpbC5jb20iLCJpYXQiOjE2Njk4MTgyNzQsImV4cCI6MTY2OTg2MTQ3NH0.gbCpW5OCVNd-f0EANryod3t2u4_pyvJuwdP6T_aNKMk",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Spotify\",\n    \"description\":\"Cool\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/datapod/get-shared-datapods",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"datapod",
+						"get-shared-datapods"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Users from datapod",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjUsImVtYWlsIjoic2FpZkBnbWFpbC5jb20iLCJpYXQiOjE2Njk4MTgyNzQsImV4cCI6MTY2OTg2MTQ3NH0.gbCpW5OCVNd-f0EANryod3t2u4_pyvJuwdP6T_aNKMk",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Spotify\",\n    \"description\":\"Cool\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/datapod/get-users/:datapodId",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"datapod",
+						"get-users",
+						":datapodId"
+					],
+					"variable": [
+						{
+							"key": "datapodId",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload file",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": ""
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Roles",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjUsImVtYWlsIjoiYnJhbUBnbWFpbC5jb20iLCJpYXQiOjE2Njk4MDA1NzAsImV4cCI6MTY2OTg0Mzc3MH0.CxUXsjMjpg9CW4UD8FRyFaP-0dKZUy2qRsP8H37mGsg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Manage\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/role/get-role",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"role",
+						"get-role"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Role",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjUsImVtYWlsIjoiYnJhbUBnbWFpbC5jb20iLCJpYXQiOjE2Njk4MDA1NzAsImV4cCI6MTY2OTg0Mzc3MH0.CxUXsjMjpg9CW4UD8FRyFaP-0dKZUy2qRsP8H37mGsg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Manage\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/role/get-role",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"role",
+						"get-role"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add User to Datapod",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": ""
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get users from datapod",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": ""
+				}
+			},
+			"response": []
+		}
+	]
+}
